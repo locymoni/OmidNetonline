@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f83">
+<title>OMID NET | امید نت</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://culylqhcekadoilwowqo.supabase.co';
+const SUPABASE_KEY='sb_publishable_atEU198o7xBX6AZNXV4WRQ_IKUa1dmX';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+</script>
+<style>
+:root{--teal:#087f83;--mint:#27c6b0;--ink:#18343a;--muted:#71858a;--bg:#eef7f6;--card:#fff;--line:#e3eeee;--shadow:0 12px 34px #0b555b14;--shadow3d:0 24px 50px -12px #0b555b40,0 8px 20px -6px #087f8333;--bad:#b5413a;--warn:#b8860b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body[data-theme=blue]{background:linear-gradient(160deg,#f4f8ff,#e4efff);--teal:#2563a6;--mint:#62a9ef;--ink:#19334e;--line:#dce8f5}
+body[data-theme=purple]{background:linear-gradient(160deg,#faf6ff,#eee5fb);--teal:#7650a8;--mint:#b28be7;--ink:#38284d;--line:#e8def2}
+body[data-theme=rose]{background:linear-gradient(160deg,#fff8fa,#f9e8ef);--teal:#b34f78;--mint:#ed91b4;--ink:#4c2b3a;--line:#f0dce5}
+body[data-theme=green]{background:linear-gradient(160deg,#f5fbf5,#e4f3e7);--teal:#37835b;--mint:#79c99a;--ink:#244632;--line:#dcecdf}
+body[data-theme=teal]{background:linear-gradient(160deg,#f6fbfb,#e6f4f2);--teal:#087f83;--mint:#27c6b0;--ink:#18343a;--line:#e3eeee}
+.theme-options{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.theme-dot{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 9px #0002;outline:1px solid #d5e2e2}.theme-dot.selected{outline:3px solid var(--teal)}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(160deg,#f6fbfb,#e6f4f2);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:84px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation;user-select:none;transition:transform .12s ease}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.loading{position:fixed;inset:0;background:#0d282c99;z-index:200;display:grid;place-items:center;color:#fff;font-size:14px}
+.spinner{width:40px;height:40px;border:4px solid #ffffff44;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:perspective(1200px) rotateX(-8deg) translateY(20px)}to{opacity:1;transform:perspective(1200px) rotateX(0) translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateX(0deg)}50%{transform:translateY(-5px) rotateX(1.5deg)}}
+@keyframes sheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 16px #27c6b0,0 0 36px #27c6b099,inset 0 0 10px #ffffff55}50%{box-shadow:0 0 24px #27c6b0,0 0 52px #27c6b0bb,inset 0 0 16px #ffffff88}}
+@keyframes bank3d{0%,100%{transform:perspective(1000px) rotateY(-3deg) rotateX(2deg)}50%{transform:perspective(1000px) rotateY(3deg) rotateX(-2deg)}}
+.panel,.card-row,.listitem,.package,.tx-card{animation:slideUp .18s ease both}
+
+/* AUTH */
+#auth{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:18px}
+.auth-wrap{width:min(100%,430px)}
+.auth-brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:16px}
+.auth-brand .mark{width:80px;height:80px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#35e6cc,#087f83);color:#fff;font-size:42px;font-weight:bold;animation:glowPulse 2.6s ease-in-out infinite;position:relative;overflow:hidden}
+.auth-brand .mark::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff00 30%,#ffffffcc 50%,#ffffff00 70%);transform:translateX(-100%);animation:sheen 3s infinite}
+.auth-brand h1{margin:0;font-size:22px}
+.auth-brand p{margin:0;color:var(--muted);font-size:12px}
+.auth-card{background:transparent;backdrop-filter:none;border:0;border-radius:0;padding:14px 2px 8px;box-shadow:none}.auth-wrap{width:min(100%,430px);padding:10px 4px}.auth-brand{margin-bottom:12px}.auth-brand .mark{width:76px;height:76px;border-radius:25px}.auth-about{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;margin:4px 0 8px;border:1px solid #cce8e4;border-radius:16px;background:linear-gradient(120deg,#ffffffed,#e8faf7);color:#087f83;font-weight:bold;box-shadow:0 8px 22px #0b555b12}.auth-about:active{transform:scale(.98)}#auth{padding:18px 20px 30px;align-items:start}#auth .field{margin-bottom:16px}#auth .field input[type=text],#auth .field input[type=email],#auth .field input[type=password]{padding-top:15px;padding-bottom:15px;border-radius:16px;background:#fff;box-shadow:0 5px 16px #0b555b0a}.auth-foot{font-size:12px;margin-top:16px}
+.switch{display:flex;background:#eef6f5;border-radius:16px;padding:5px;margin-bottom:18px;position:relative}
+.switch button{flex:1;padding:11px 0;background:transparent;border-radius:12px;font-weight:bold;color:#5a7278;font-size:13px}
+.switch button.active{color:#fff}
+.switch .thumb{position:absolute;top:5px;bottom:5px;width:calc(50% - 5px);background:linear-gradient(120deg,#087f83,#27c6b0);border-radius:12px;transition:right .3s;right:5px}
+.switch.reg .thumb{right:calc(50% + 0px)}
+.pane{display:none}.pane.active{display:block}
+.field{position:relative;margin-bottom:13px}
+.field label{display:block;font-size:12px;color:#526a70;margin:0 4px 7px;font-weight:600}
+.field input[type=text],.field input[type=email],.field input[type=password]{width:100%;padding:13px 42px;border:1.5px solid #dfeeee;border-radius:14px;background:#fbfefe;outline:none;color:var(--ink);font-size:14px}
+.field input:focus{border-color:var(--mint);background:#fff;box-shadow:0 0 0 4px #27c6b020}
+.field .ico{position:absolute;top:50%;right:13px;transform:translateY(-50%);font-size:16px;opacity:.55}
+.eye{position:absolute;top:50%;left:10px;transform:translateY(-50%);background:transparent;border:0;font-size:17px;padding:6px;opacity:.6}
+.upload{display:flex;align-items:center;gap:12px;padding:11px;border:1.5px dashed #bfe3dd;border-radius:16px;background:#f6fdfc;cursor:pointer}
+.upload input{display:none}
+.upload .preview{width:56px;height:56px;border-radius:50%;background:linear-gradient(145deg,#d7f5e8,#a7e5da);display:grid;place-items:center;font-size:22px;color:var(--teal);overflow:hidden;flex-shrink:0;border:2px solid #fff}
+.upload .preview img{width:100%;height:100%;object-fit:cover}
+.upload .meta b{display:block;font-size:13px}
+.upload .meta small{color:var(--muted);font-size:11px}
+.auth-btn{width:100%;padding:14px;border-radius:14px;background:linear-gradient(120deg,#087f83,#27c6b0);color:#fff;font-weight:bold;font-size:14px;margin-top:4px}
+.auth-foot{text-align:center;color:var(--muted);font-size:11px;margin-top:14px}
+.auth-foot b{color:var(--teal);cursor:pointer}
+
+header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brandmark{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#35e6cc,#087f83);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:bold;animation:glowPulse 2.6s ease-in-out infinite;position:relative;overflow:hidden}
+.brandmark::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff00 30%,#ffffffcc 50%,#ffffff00 70%);transform:translateX(-100%);animation:sheen 3s infinite}
+.brand strong{display:block;font-size:17px}
+.brand small{color:var(--muted);font-size:11px}
+.iconbtn{background:#eaf7f5;color:var(--teal);width:42px;height:42px;border-radius:14px;font-size:20px;overflow:hidden;display:grid;place-items:center}
+.iconbtn img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+main{max-width:720px;margin:auto;padding:16px 14px 90px}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin:6px 2px 14px}
+.welcome h2{margin:0;font-size:18px}
+.welcome p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.bankcard{position:relative;overflow:hidden;border-radius:25px;padding:21px;color:#fff;background:linear-gradient(125deg,#075c70,#0b9b9a 58%,#3bd2b7);box-shadow:var(--shadow3d);min-height:174px;animation:bank3d 5s ease-in-out infinite}
+.bankcard::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff00 30%,#ffffff55 50%,#ffffff00 70%);transform:translateX(-100%);animation:sheen 3.5s infinite;pointer-events:none}
+.cardtop,.cardbottom{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.card-profile{display:flex;align-items:center;gap:9px;min-width:0}
+.card-profile img,.card-profile .avatar-fallback{width:39px;height:39px;border-radius:50%;object-fit:cover;border:2px solid #ffffffcc}
+.avatar-fallback{display:grid;place-items:center;background:#ffffff2b;font-weight:bold}
+.card-profile b{font-size:12px;display:block;max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-profile small{font-size:10px;opacity:.85}
+.chip{width:36px;height:27px;border:1px solid #ffffff99;border-radius:7px;background:linear-gradient(135deg,#d7f5e8,#5aa99b)}
+.balance{margin:20px 0 17px;position:relative;z-index:1}
+.balance small{font-size:11px;opacity:.85}
+.balance strong{display:block;font-size:26px;margin-top:5px}
+.cardbottom{font-size:12px}
+.cardbottom b{display:block;margin-top:4px;font-size:14px;cursor:pointer}
+.banner-rail{display:flex;gap:10px;overflow:auto;scroll-snap-type:x mandatory;margin:12px 0 18px;padding:2px 1px 8px}
+.banner-tile{flex:0 0 100%;width:100%;height:auto;aspect-ratio:16/9;min-height:0;max-height:none;border-radius:17px;overflow:hidden;position:relative;scroll-snap-align:center;background:#087f83;isolation:isolate}
+.banner-tile::before{content:'';position:absolute;inset:0;background:#087f83;z-index:-1}
+.banner-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;background:transparent}
+.banner-tile span{z-index:1}
+.banner-tile span{position:absolute;bottom:0;right:0;left:0;padding:8px 11px;color:#fff;background:linear-gradient(transparent,#002e36a8);font-size:12px;font-weight:bold}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:23px 3px 12px}
+.sectionhead h3{margin:0;font-size:16px}
+.sectionhead small{color:var(--muted);font-size:11px}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.service{background:transparent;padding:4px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);min-width:0}
+.service img,.service .fallback{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#e3f5f1;border:3px solid white;box-shadow:0 7px 18px #0b555b17}
+.service .fallback{display:grid;place-items:center;font-size:24px;color:var(--teal)}
+.service span{font-size:11px;font-weight:600;text-align:center;line-height:1.4;overflow-wrap:anywhere}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-top:15px}
+.panel h3{margin:0 0 13px;font-size:16px}
+.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.formgrid{display:grid;gap:11px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dce9e9;background:#fbfefe;border-radius:12px;padding:12px;outline:none;color:var(--ink)}
+.primary{background:linear-gradient(120deg,var(--teal),var(--mint));color:#fff;border-radius:12px;padding:12px 16px;font-weight:bold}
+.secondary{background:#eaf6f5;color:var(--teal);border-radius:12px;padding:11px 14px;font-weight:bold}
+.danger{background:#fff0ef;color:#b5413a;border-radius:12px;padding:10px 13px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.package{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px;margin:9px 0;background:#fcffff}
+.package .pk-left{display:flex;align-items:center;gap:10px;min-width:0}
+.package .pk-icon{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 6px 14px #0b555b18;background:#e3f5f1;display:grid;place-items:center;font-size:22px;color:var(--teal);flex-shrink:0}
+.package strong{font-size:13px;display:block}
+.package small{display:block;color:var(--bad);margin-top:4px;font-size:11px;font-weight:bold}
+
+/* کارت بانکی 3بعدی */
+.bankcard3d{perspective:1200px;margin:12px 0}
+.bankcard3d .bc3{position:relative;overflow:hidden;border-radius:22px;padding:20px;color:#fff;background:linear-gradient(135deg,#0b6e73,#0aa39c 55%,#2ad3b8);box-shadow:0 30px 60px -18px #0b555b55,0 12px 28px -10px #087f8340;animation:bank3d 5s ease-in-out infinite;min-height:160px}
+.bankcard3d .bc3::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff00 30%,#ffffff66 50%,#ffffff00 70%);transform:translateX(-100%);animation:sheen 3.5s infinite;pointer-events:none}
+.bankcard3d .bc3 .bc-row{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.bankcard3d .bc3 .bc-num{font-size:17px;letter-spacing:2px;direction:ltr;font-weight:bold;margin-top:20px;position:relative;z-index:1}
+.bankcard3d .bc3 .bc-sh{font-size:12px;direction:ltr;margin-top:6px;opacity:.9;position:relative;z-index:1}
+.bankcard3d .bc3 .bc-holder{font-size:12px;opacity:.9}
+.bankcard3d .bc3 .bc-bank{font-size:13px;font-weight:bold}
+.bankcard3d .bc3 .bc-chip{width:38px;height:28px;border-radius:7px;background:linear-gradient(135deg,#ffe9a8,#c8a349);border:1px solid #ffffff88}
+
+.drawerback{position:fixed;inset:0;background:#0d282c66;z-index:10;animation:fadeIn .2s}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(82vw,330px);background:#fff;overflow:auto;border-radius:0 0 0 22px;animation:slideIn .25s cubic-bezier(.2,.8,.3,1)}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-head{background:linear-gradient(135deg,#087f83,#20c9b3);color:#fff;padding:22px 18px 26px;border-radius:0 0 28px 28px}
+.drawer-head .dh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.drawer-head .dh-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #ffffffcc}
+.drawer-head .dh-name{font-size:16px;font-weight:bold;margin-top:12px}
+.drawer-head .dh-role{font-size:11px;opacity:.9}
+.drawer-head .dh-loc{font-size:11px;opacity:.85;margin-top:8px}
+.drawer-body{padding:12px 14px}
+.drawer-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;background:transparent;color:var(--ink);font-size:13px;font-weight:600;text-align:right;margin:2px 0}
+.drawer-item .di-ico{width:38px;height:38px;border-radius:12px;background:#eff9f7;display:grid;place-items:center;font-size:18px;color:var(--teal);flex-shrink:0;overflow:hidden}
+.drawer-item .di-ico img{width:100%;height:100%;object-fit:cover}
+.drawer-social{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.drawer-social a{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;text-decoration:none}
+.drawer-social .wa{background:#25d366}.drawer-social .tg{background:#2aabee}
+.drawer-logout{width:100%;padding:14px;border-radius:14px;background:#fff0ef;color:#b5413a;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.drawer-version{text-align:center;color:var(--muted);font-size:11px;padding:14px 0}
+
+.modalback{position:fixed;inset:0;background:#0d282c70;z-index:20;display:grid;place-items:center;padding:16px;animation:fadeIn .18s}
+.modal{background:#fff;border-radius:22px;width:min(100%,480px);max-height:92vh;overflow:auto;padding:18px;box-shadow:0 25px 60px #102f3440;animation:modalIn .3s cubic-bezier(.2,.8,.3,1)}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modalhead h3{margin:0}
+.close{background:#eef6f5;border-radius:10px;width:35px;height:35px;color:var(--teal)}
+.network-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.net-card{border:1px solid var(--line);background:#f8fcfc;border-radius:14px;padding:10px 5px;display:grid;place-items:center;gap:5px;color:var(--ink);font-size:11px}
+.net-card .net-logo{width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#20cdb7,#087f83);color:#fff;font-weight:bold;font-size:15px}
+.net-card .net-logo img{width:100%;height:100%;object-fit:cover}
+.net-card.on{border:2px solid var(--mint);background:#e9faf6}
+.conversion{background:#eff9f7;border:1px dashed #9bd8cc;border-radius:12px;padding:10px;font-size:12px;color:#087f83;line-height:1.9}
+.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}
+.tabs button{white-space:nowrap;padding:9px 12px;border-radius:10px;background:#edf6f5;color:#426268;font-size:12px}
+.tabs button.active{background:var(--teal);color:#fff}
+
+.tx-card{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#fff;box-shadow:0 6px 16px #0b555b12;cursor:pointer}
+.tx-card .tx-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tx-card .tx-title{font-weight:bold;font-size:13px;line-height:1.6}
+.tx-card .tx-sub{color:var(--muted);font-size:11px;margin-top:4px;line-height:1.6}
+.tx-card .tx-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:nowrap;overflow:hidden}
+.tx-card .tx-actions button{padding:7px 10px;font-size:11px;border-radius:9px;white-space:nowrap;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.status-filters{display:flex;gap:7px;overflow-x:auto;margin:10px 0 14px;padding-bottom:5px}.status-filter{flex:0 0 auto;border-radius:12px;padding:10px 12px;background:#edf3f4;color:#48636a;font-size:11px}.status-filter b{margin-right:4px}.status-filter.active{background:#dcefed;color:#087f83}.status-filter.sf-ok.active{background:#dff6e8;color:#167b42}.status-filter.sf-bad.active{background:#fde8e7;color:#b5413a}.status-filter.sf-wait.active{background:#fff2d8;color:#956600}.order-ok{border-right:4px solid #22a45a}.order-bad{border-right:4px solid #d6534b}.order-wait{border-right:4px solid #d6a12d}
+
+.listitem{border:1px solid var(--line);border-radius:13px;padding:12px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.listitem small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+footer{text-align:center;color:#8aa0a2;font-size:10px;padding:24px 0}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(80px);background:#173d40;color:#fff;padding:13px 18px;border-radius:14px;z-index:300;font-size:13px;max-width:90%;text-align:center;box-shadow:0 12px 32px #0b555b55;opacity:0;transition:all .3s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.err{background:#b5413a}.toast.ok{background:#087f83}.toast.warn{background:#b8860b}
+
+.action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.action-grid button{padding:13px 9px;border-radius:14px;background:#edf8f6;color:#087f83;font-weight:bold}
+.card-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0}
+.copybtn{background:#eaf7f5;color:var(--teal);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:bold}
+.transfer-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.transfer-btns button{padding:16px 8px;border-radius:16px;background:#edf8f6;color:#087f83;font-weight:bold;font-size:13px;border:2px solid transparent}
+.transfer-btns button.on{border-color:var(--mint);background:#e9faf6}
+.transfer-btns button .flag{font-size:26px;display:block;margin-bottom:5px}
+.province-select{width:100%;padding:12px;border-radius:12px;border:1px solid #dce9e9;background:#fbfefe}
+@media(min-width:560px){.services{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.badge{display:inline-block;padding:3px 9px;border-radius:8px;font-size:10px;font-weight:bold}
+.badge.wait{background:#fff7e6;color:#b8860b;border:1px solid #f4d68c}
+.badge.ok{background:#e6f7f4;color:#087f83;border:1px solid #9bd8cc}
+.badge.bad{background:#ffe9e6;color:#b5413a;border:1px solid #f2b3ac}
+.receipt3d{perspective:1200px;margin:12px 0}
+.receipt3d .card3d{background:linear-gradient(145deg,#ffffff,#f1fbf9);border-radius:22px;padding:20px;box-shadow:0 30px 60px -20px #0b555b55,0 12px 28px -12px #087f8333;position:relative;border:1px solid #ffffff;overflow:hidden;animation:float3d 4s ease-in-out infinite}
+.receipt3d .card3d:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff00 30%,#ffffff99 50%,#ffffff00 70%);transform:translateX(-100%);animation:sheen 3s infinite;pointer-events:none}
+.receipt3d .r-head{text-align:center;padding-bottom:12px;border-bottom:1px dashed #cfe8e2;margin-bottom:12px}
+.receipt3d .r-logo{width:54px;height:54px;border-radius:16px;margin:0 auto 8px;background:linear-gradient(145deg,#27c6b0,#087f83);display:grid;place-items:center;color:#fff;font-size:24px;font-weight:bold;box-shadow:0 10px 24px #087f8345}
+.receipt3d .r-title{font-size:16px;font-weight:bold}
+.receipt3d .r-sub{font-size:11px;color:var(--muted)}
+.receipt3d .r-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef6f5;font-size:13px;gap:10px}
+.receipt3d .r-row:last-child{border-bottom:0}
+.receipt3d .r-row span{color:var(--muted)}
+.receipt3d .r-row b{color:var(--teal);text-align:left;direction:ltr;word-break:break-word}
+.receipt3d .r-status{text-align:center;margin-top:12px;padding:9px;border-radius:12px;font-weight:bold;font-size:13px}
+.receipt3d .r-status.wait{background:#fff7e6;color:#b8860b;border:1px solid #f4d68c}
+.receipt3d .r-status.ok{background:#e6f7f4;color:#087f83;border:1px solid #9bd8cc}
+.receipt3d .r-status.bad{background:#ffe9e6;color:#b5413a;border:1px solid #f2b3ac}
+.paper{background:#fffdf7;border:1px solid #e8dfc8;border-radius:14px;padding:16px;line-height:2;position:relative}
+.paper:before{content:"";position:absolute;top:0;right:0;left:0;height:6px;background:repeating-linear-gradient(90deg,#087f83 0 14px,transparent 14px 28px);border-radius:14px 14px 0 0}
+.paper .p-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #d9cfb0;font-size:13px;gap:10px}
+.paper .p-row .k{color:#8a7a4b;font-weight:bold}
+.paper .p-row .v{color:#18343a;font-weight:bold;text-align:left;direction:ltr;max-width:62%;word-break:break-all}
+.paper .p-title{text-align:center;font-size:15px;font-weight:bold;color:#087f83;margin:8px 0 12px}
+.order-paper{padding:20px 18px 16px;box-shadow:0 12px 30px #0b555b12}.order-paper .p-row{padding:9px 0;font-size:13px}.order-paper .p-row .v{max-width:64%;line-height:1.7}
+.paper .p-badge{display:inline-block;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:bold;margin-top:8px}
+.paper .p-badge.wait{background:#fff7e6;color:#b8860b;border:1px solid #f4d68c}
+.paper .p-badge.ok{background:#e6f7f4;color:#087f83;border:1px solid #9bd8cc}
+.paper .p-badge.bad{background:#ffe9e6;color:#b5413a;border:1px solid #f2b3ac}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px;z-index:6;box-shadow:0 -8px 20px #0b555b14}
+.bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;color:var(--muted);font-size:10px;padding:6px 2px;border-radius:10px}
+.bottom-nav button img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.bottom-nav button .bn-ico{font-size:20px}
+
+.confirmback{position:fixed;inset:0;background:#0d282c80;z-index:400;display:grid;place-items:center;padding:18px;animation:fadeIn .2s}
+.confirmbox{background:#fff;border-radius:22px;padding:22px;width:min(100%,360px);text-align:center;box-shadow:0 25px 60px #102f3455;animation:modalIn .3s cubic-bezier(.2,.8,.3,1)}
+.confirmbox .c-ico{width:60px;height:60px;border-radius:50%;background:#fff0ef;color:#b5413a;display:grid;place-items:center;font-size:28px;margin:0 auto 12px}
+.confirmbox h3{margin:0 0 8px;font-size:16px}
+.confirmbox p{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.8}
+.confirmbox .c-row{display:flex;gap:9px}
+.confirmbox .c-row button{flex:1;padding:12px;border-radius:12px;font-weight:bold;font-size:13px}
+.confirmbox .c-cancel{background:#eaf6f5;color:#087f83}
+.confirmbox .c-ok{background:#b5413a;color:#fff}
+
+/* Full-screen order receipt: readable on narrow Android screens */
+.receipt-modalback{position:fixed;inset:0;z-index:99999;background:#eaf4f5;display:flex;align-items:stretch;justify-content:center;padding:0;overflow:auto}
+.receipt-modal{width:100%;max-width:760px;min-height:100%;max-height:none;border-radius:0;padding:clamp(14px,4vw,24px);overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#f5fbfb,#eaf4f5);box-shadow:none;display:flex;flex-direction:column;gap:14px}
+.receipt-modal .order-paper{flex:1;min-height:52vh;display:flex;flex-direction:column;justify-content:center}
+.receipt-modal .order-paper .p-row{min-height:42px}
+.receipt-modal .receipt-actions{position:sticky;bottom:0;background:#eaf4f5;padding:10px 0 max(14px,env(safe-area-inset-bottom));}
+.receipt-modal .modalhead{position:sticky;top:0;z-index:2;background:#f5fbfb;padding:8px 0;margin:0}
+.receipt-modal .order-paper{width:100%;box-sizing:border-box;padding:clamp(20px,5vw,30px);border-radius:18px;box-shadow:0 12px 32px #0b555b18}
+.receipt-modal .order-paper .p-title{font-size:clamp(18px,5vw,23px);margin:10px 0 16px}
+.receipt-modal .order-paper .p-row{padding:12px 0;font-size:clamp(14px,3.8vw,17px);gap:14px}
+.receipt-modal .order-paper .p-row .k{flex:0 0 38%;line-height:1.8}
+.receipt-modal .order-paper .p-row .v{flex:1;max-width:62%;font-size:inherit;overflow-wrap:anywhere}
+.receipt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding:4px 0 max(12px,env(safe-area-inset-bottom))}
+.receipt-actions button{min-height:50px;font-size:14px;border-radius:14px}
+@media(min-width:600px){.receipt-modalback{align-items:center;padding:20px}.receipt-modal{min-height:0;max-height:94vh;border-radius:24px;overflow:auto}.receipt-actions{margin-top:8px}}
+
+</style>
+</head>
+<body>
+<div id="loading" class="loading hidden"><div><div class="spinner"></div><div id="loadTxt">در حال بارگذاری...</div></div></div>
+
+<div id="auth">
+  <div class="auth-wrap">
+    <div class="auth-brand"><div class="mark">O</div><h1>OMID NET</h1><p>امید نت · خدمات پرداخت و اعتبار</p></div>
+    <button class="auth-about" type="button" onclick="showPublicAbout()">ℹ️ درباره اپلیکیشن امید نت</button>
+    <div class="auth-card">
+      <div class="switch" id="authSwitch"><div class="thumb"></div><button id="btnLogin" class="active" onclick="authTab('login')">ورود</button><button id="btnReg" onclick="authTab('register')">ثبت‌نام</button></div>
+      <div class="pane active" id="paneLogin">
+        <div class="field"><label>ایمیل</label><span class="ico">✉</span><input id="loginEmail" type="email" placeholder="email@example.com"></div>
+        <div class="field"><label>پسورد</label><span class="ico">🔒</span><input id="loginPass" type="password" placeholder="••••••••"><button class="eye" type="button" onclick="togglePass('loginPass',this)">👁</button></div>
+        <button class="auth-btn" id="loginBtn" onclick="doLogin()">ورود به حساب</button>
+        <div class="auth-foot">حساب ندارید؟ <b onclick="authTab('register')">ثبت‌نام کنید</b></div>
+      </div>
+      <div class="pane" id="paneRegister">
+        <div class="field"><label>نام و نام خانوادگی *</label><span class="ico">👤</span><input id="regName" type="text"></div>
+        <div class="field"><label>ایمیل *</label><span class="ico">✉</span><input id="regEmail" type="email"></div>
+        <div class="field"><label>پسورد * (حداقل ۶ کاراکتر)</label><span class="ico">🔒</span><input id="regPass" type="password"><button class="eye" type="button" onclick="togglePass('regPass',this)">👁</button></div>
+        <div class="field"><label>عکس پروفایل *</label><label class="upload"><input id="regPhoto" type="file" accept="image/*" onchange="previewPhoto(this)"><span class="preview" id="regPhotoPreview">📷</span><span class="meta"><b>انتخاب عکس</b><small>از گالری یا کمره</small></span></label></div>
+        <button class="auth-btn" id="regBtn" onclick="doRegister()">ثبت‌نام</button>
+        <div class="auth-foot">حساب دارید؟ <b onclick="authTab('login')">وارد شوید</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<header>
+  <div class="brand"><div class="brandmark">O</div><div><strong>OMID NET</strong><small>امید نت · خدمات پرداخت و اعتبار</small></div></div>
+  <button class="iconbtn" onclick="openDrawer()">☰</button>
+</header>
+<main>
+<section id="home">
+  <div class="welcome"><div><h2 id="hello">سلام 👋</h2><p>خدمات مورد نیازتان را انتخاب کنید</p></div></div>
+  <div class="bankcard" id="mainBankCard">
+    <div class="cardtop"><div class="card-profile"><span id="cardAvatarSlot"></span><div><b id="cardName">کاربر امید نت</b><small>OMID NET · DIGITAL WALLET</small></div></div><div class="chip"></div></div>
+    <div class="balance"><small>موجودی کیف پول</small><strong id="balance">0 AFN</strong></div>
+    <div class="cardbottom">
+      <div><span>دارنده حساب</span><b id="cardHolder">—</b></div>
+      <div style="text-align:left"><span>شماره کارت خصوصی</span><b id="cardNumber" onclick="copyText(document.getElementById('cardNumber').textContent,'شماره کارت کاپی شد')">•••• 0000</b></div>
+    </div>
+  </div>
+  <div class="banner-rail" id="bannerRail"></div>
+  <div class="sectionhead"><h3>خدمات و محصولات</h3><small>لمس کنید</small></div>
+  <div class="services" id="services"></div>
+  <div class="panel">
+    <div class="sectionhead" style="margin:0 0 8px">
+      <h3>آخرین درخواست‌ها</h3>
+      <button class="secondary" onclick="toggleAllOrders()" id="toggleOrdersBtn">دیدن بیشتر</button>
+    </div>
+    <div id="recentOrders" class="muted">هنوز درخواستی ثبت نشده است.</div>
+  </div>
+</section>
+<section id="detail" class="hidden">
+  <button class="secondary" onclick="goHome()">← بازگشت</button>
+  <div class="panel"><div class="row" style="align-items:center"><div id="detailIcon"></div><div><h2 id="detailTitle" style="margin:0;font-size:18px"></h2><div class="muted" id="detailSub">فرم ثبت درخواست</div></div></div><div id="detailBody" style="margin-top:16px"></div></div>
+</section>
+<section id="admin" class="hidden">
+  <div class="row"><h2 style="margin:8px 0">پنل مدیریت</h2><button class="secondary" onclick="goHome()">صفحه اصلی</button></div>
+  <div class="tabs" id="adminTabs"></div>
+  <div id="adminContent"></div>
+</section>
+</main>
+</div>
+
+<div class="bottom-nav hidden" id="bottomNav"></div>
+<div id="drawerBack" class="drawerback hidden" onclick="closeDrawer(event)"><div class="drawer" onclick="event.stopPropagation()"></div></div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const ADMIN_EMAIL='omidullahkarimy58@gmail.com';
+const PROVINCES=['بدخشان','بادغیس','بغلان','بلخ','بامیان','دایکندی','فراه','فاریاب','غزنی','غور','هلمند','هرات','جوزجان','کابل','کندهار','کاپیسا','خوست','کنر','کندز','لغمان','لوگر','ننگرهار','نیمروز','نورستان','پکتیا','پکتیکا','پنجشیر','پروان','سمنگان','سرپل','تخار','ارزگان','وردک','زابل'];
+const UI_ICON_KEYS=[['home','خانه'],['wallet','کیف پول'],['cards','کارت‌ها'],['support','پشتیبانی'],['profile','پروفایل'],['orders','سفارشات'],['transfer','حواله'],['deposits','فیش‌ها'],['about','درباره'],['admin','پنل مدیریت']];
+let products=[],orders=[],deposits=[],withdraws=[],banners=[],bankCards=[],representatives={},supportList=[],users=[],admins=[],networks=[],uiIcons={};
+let settings={tomanPerAfn:10000,currentUserId:null,currentAdminId:null,aboutText:'OMID NET - خدمات پرداخت، اعتبار، اینترنت و حواله'};
+let currentProduct=null,adminLogged=false,editingUser=null,currentUserObj=null,busy=false,showAllOrders=false;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeActionId(v){return String(v??'').replace(/[^a-zA-Z0-9_-]/g,'')}
+function faNum(n){return Number(n||0).toLocaleString('fa-IR')}
+function maskCard(c){if(!c)return '•••• •••• •••• 0000';let d=String(c).replace(/\D/g,'');if(d.length<8)return c;return d.slice(0,4)+' •••• •••• '+d.slice(-4)}
+let _tt=null,_lt='';
+function toast(s,type=''){const now=Date.now();if(s===_lt&&now-(window._ltt||0)<1200)return;_lt=s;window._ltt=now;let t=document.getElementById('toast');t.textContent=s;t.className='toast show '+type;clearTimeout(_tt);_tt=setTimeout(()=>t.className='toast '+type,2200)}
+function copyText(txt,msg){if(!txt||txt.includes('•'))return toast('شماره‌ای ثبت نشده','warn');navigator.clipboard?.writeText(txt).then(()=>toast(msg||'کاپی شد','ok')).catch(()=>toast('کاپی ممکن نشد','err'))}
+function imageMarkup(p,large=false){const sz=large?64:62;return p.icon?`<img src="${imgSrc(p.icon)}" alt="${esc(p.name)}" loading="lazy" decoding="async" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;border:3px solid white">`:`<div class="fallback" style="${large?'width:64px;height:64px':''}">${esc(p.emoji||'✦')}</div>`}
+function rate(){return Math.max(1,Number(settings.tomanPerAfn||10000))}
+function toman(a){return Math.round(Number(a||0)*rate())}
+function afnFromToman(t){return Number(t||0)/rate()}
+function showLoading(s){let l=document.getElementById('loading');document.getElementById('loadTxt').textContent=s||'در حال بارگذاری...';l.classList.remove('hidden')}
+function hideLoading(){document.getElementById('loading').classList.add('hidden')}
+function genTx(){return Math.floor(100000+Math.random()*900000)}
+function lock(fn){return async function(...args){if(busy)return;busy=true;try{return await fn.apply(this,args)}finally{busy=false}}}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))])}
+function iconFor(name,fallback){return uiIcons[name]?`<img src="${imgSrc(uiIcons[name])}">`:fallback}
+function imgSrc(x){if(!x)return '';return String(x).trim()}
+
+function confirmAsk(title,desc,okText='حذف',onOk){
+  const root=document.getElementById('modalRoot');
+  root.innerHTML=`<div class="confirmback"><div class="confirmbox"><div class="c-ico">🗑</div><h3>${esc(title)}</h3><p>${esc(desc||'آیا از انجام این عمل مطمئن هستید؟')}</p><div class="c-row"><button class="c-cancel" onclick="closeConfirm()">انصراف</button><button class="c-ok" onclick="okConfirm()">${esc(okText)}</button></div></div></div>`;
+  window._confirmCb=async()=>{root.innerHTML='';if(onOk)await onOk()};
+}
+function closeConfirm(){document.getElementById('modalRoot').innerHTML='';window._confirmCb=null}
+async function okConfirm(){const cb=window._confirmCb;window._confirmCb=null;if(cb)await cb()}
+
+function compressImage(file,maxW=800,quality=.75){
+  return new Promise((resolve)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>maxW){h=Math.round(h*maxW/w);w=maxW}
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(c.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=()=>resolve(e.target.result);
+      img.src=e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ================= DB ================= */
+const DEFAULT_PRODUCTS=[
+  {id:'uc',name:'یوسی پابجی',emoji:'🎮',active:true,package_mode:'packages',packages:[]},
+  {id:'imo',name:'الماس IMO',emoji:'💎',active:true,package_mode:'packages',packages:[]},
+  {id:'tiktok',name:'سکه تیک‌تاک',emoji:'🪙',active:true,package_mode:'packages',packages:[]},
+  {id:'af-credit',name:'کریدیت افغانستان',emoji:'📱',active:true,package_mode:'manual',packages:[]},
+  {id:'ir-credit',name:'کریدیت ایران',emoji:'☎️',active:true,package_mode:'manual',packages:[]},
+  {id:'af-net',name:'اینترنت افغانستان',emoji:'🌐',active:true,package_mode:'network',packages:[]},
+  {id:'ir-net',name:'اینترنت ایران',emoji:'📶',active:true,package_mode:'network',packages:[]},
+  {id:'calls',name:'بسته‌های تماس',emoji:'📞',active:true,package_mode:'packages',packages:[]},
+  {id:'transfer',name:'حواله پول',emoji:'💸',active:true,package_mode:'manual',packages:[]},
+  {id:'crypto',name:'ارز دیجیتال',emoji:'₿',active:true,package_mode:'manual',packages:[]},
+  {id:'hesabpay',name:'حساب پی',emoji:'💳',active:true,package_mode:'manual',packages:[]},
+  {id:'momo',name:'مومو',emoji:'🟢',active:true,package_mode:'manual',packages:[]}
+];
+
+async function safeSelect(table,orderCol='id'){
+  try{
+    // Do not turn a slow/failed read into an empty table: that made saved
+    // products and banners appear to disappear from the interface.
+    const {data,error}=await withTimeout(sb.from(table).select('*').order(orderCol),12000);
+    if(error){console.warn('select',table,error.message);return null}
+    return data||[];
+  }catch(e){console.warn('select',table,e.message);return null}
+}
+async function dbLoadCore(){
+  const [u,p,n,bc,s,r,b,ad,st,ic,o,d,w]=await Promise.all([
+    safeSelect('users'),safeSelect('products'),safeSelect('networks'),safeSelect('bank_cards'),
+    safeSelect('support'),safeSelect('representatives'),safeSelect('banners'),safeSelect('admins'),
+    safeSelect('settings','key'),safeSelect('ui_icons','id'),safeSelect('orders'),safeSelect('deposits'),safeSelect('withdraws')
+  ]);
+  if(u!==null)users=u;
+  // Keep the last successfully loaded product list when a read times out.
+  if(p!==null){
+    products=(p.length?p:DEFAULT_PRODUCTS).map(x=>({
+      id:x.id,name:x.name,emoji:x.emoji||'✦',icon:imgSrc(x.icon),
+      active:x.active!==false,packageMode:x.package_mode||x.packageMode||'manual',
+      packages:typeof x.packages==='string'?JSON.parse(x.packages||'[]'):(x.packages||[])
+    }));
+  }else if(!products.length){products=DEFAULT_PRODUCTS.map(x=>({...x,icon:''}))}
+  if(n!==null)networks=n.map(x=>({...x,icon:imgSrc(x.icon)}));
+  if(bc!==null)bankCards=bc;
+  if(s!==null)supportList=s;
+  if(r!==null){
+    representatives={};r.forEach(x=>{representatives[x.province]=representatives[x.province]||[];representatives[x.province].push({id:x.id,address:x.address})});
+  }
+  if(b!==null)banners=b.map(x=>({...x,image:imgSrc(x.image)}));
+  if(ad!==null)admins=ad;
+  if(ic!==null){uiIcons={};ic.forEach(x=>{uiIcons[x.id]=imgSrc(x.image)})}
+  (st||[]).forEach(x=>{try{
+    if(x.key==='toman_per_afn')settings.tomanPerAfn=JSON.parse(x.value);
+    if(x.key==='admin_password')settings.adminPassword=JSON.parse(x.value);
+    if(x.key==='about_text')settings.aboutText=JSON.parse(x.value);
+  }catch(e){}});
+  if(o!==null)orders=o.map(x=>({...x,userId:x.user_id,date:new Date(x.created_at).toLocaleString('fa-IR')}));
+  if(d!==null)deposits=d.map(x=>({...x,userId:x.user_id,date:new Date(x.created_at).toLocaleString('fa-IR'),image:imgSrc(x.image)}));
+  if(w!==null)withdraws=w.map(x=>({...x,userId:x.user_id,date:new Date(x.created_at).toLocaleString('fa-IR')}));
+  return true;
+}
+async function dbInsert(table,data){const {error}=await sb.from(table).insert([data]);if(error){console.error(table,error);toast('خطای ذخیره: '+error.message,'err');return null}return true}
+async function dbUpdate(table,data,field,value){const {error}=await sb.from(table).update(data).eq(field,value);if(error){console.error(table,error);toast('خطای ذخیره: '+error.message,'err');return false}return true}
+async function dbDelete(table,field,value){const {error}=await sb.from(table).delete().eq(field,value);if(error){console.error(table,error);toast('خطای حذف: '+error.message,'err');return false}return true}
+
+/* ================= AUTH ================= */
+function showPublicAbout(){const text=settings.aboutText||'OMID NET - خدمات پرداخت، اعتبار، اینترنت و حواله';document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="this.remove()"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><h3>درباره اپلیکیشن</h3><button class="close" onclick="document.getElementById('modalRoot').innerHTML=''">×</button></div><div class="panel" style="margin:0;line-height:2"><div style="text-align:center;font-size:26px;font-weight:bold;color:var(--teal)">OMID NET</div><p style="white-space:pre-wrap">${esc(text)}</p></div><button class="primary" style="width:100%;margin-top:14px" onclick="document.getElementById('modalRoot').innerHTML=''">بستن</button></div></div>`}
+
+function authTab(tab){const sw=document.getElementById('authSwitch');const isReg=tab==='register';sw.classList.toggle('reg',isReg);document.getElementById('btnLogin').classList.toggle('active',!isReg);document.getElementById('btnReg').classList.toggle('active',isReg);document.getElementById('paneLogin').classList.toggle('active',!isReg);document.getElementById('paneRegister').classList.toggle('active',isReg)}
+function togglePass(id,btn){const el=document.getElementById(id);if(el.type==='password'){el.type='text';btn.textContent='🙈'}else{el.type='password';btn.textContent='👁'}}
+function previewPhoto(input){const f=input.files[0];if(!f)return;compressImage(f,300,.8).then(data=>{document.getElementById('regPhotoPreview').innerHTML=`<img src="${data}">`;window._regPhoto=data})}
+
+function generatePrivateCard(){const a=new Uint32Array(2);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else{a[0]=Math.floor(Math.random()*0xffffffff);a[1]=Math.floor(Math.random()*0xffffffff)}return ('0000'+String(a[0]).padStart(10,'0')+String(a[1]).padStart(10,'0')).slice(-16)}
+async function generateUniquePrivateCard(){for(let i=0;i<8;i++){const card=generatePrivateCard();const {data,error}=await sb.from('users').select('id').eq('card',card).limit(1);if(error)throw error;if(!data||data.length===0)return card;}throw new Error('ساخت شماره کارت یکتا ممکن نشد؛ دوباره تلاش کنید')}
+async function ensureSystemCardNumbers(){
+  const missing=users.filter(u=>!String(u.card||'').trim());
+  // Assign missing cards concurrently so one slow user does not delay the whole app.
+  await Promise.all(missing.map(async u=>{
+    try{
+      const card=await generateUniquePrivateCard();
+      const {error}=await sb.from('users').update({card}).eq('id',u.id);
+      if(!error)u.card=card;else console.warn('card assignment failed',error);
+    }catch(e){console.warn('card assignment failed',e)}
+  }));
+}
+
+const doRegister=lock(async function(){
+  let btn=document.getElementById('regBtn');if(btn){btn.disabled=true;btn.textContent='در حال ثبت‌نام...'}
+  try{
+    let name=document.getElementById('regName').value.trim(),email=document.getElementById('regEmail').value.trim().toLowerCase(),pass=document.getElementById('regPass').value,photo=window._regPhoto||'';
+    if(!name){toast('نام کامل','warn');return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){toast('ایمیل معتبر','warn');return}
+    if(pass.length<6){toast('پسورد حداقل ۶ کاراکتر','warn');return}
+    if(!photo){toast('عکس پروفایل الزامی','warn');return}
+    const card=await generateUniquePrivateCard();
+    const {data,error}=await sb.from('users').insert([{name,email,pass,photo,card,balance:0,role:'کاربر',city:'کابل'}]).select().single();
+    if(error){if(error.code==='23505')toast('این ایمیل قبلاً ثبت شده','err');else toast('خطا: '+error.message,'err');return}
+    settings.currentUserId=data.id;localStorage.setItem('omid_uid',JSON.stringify(data.id));
+    await dbLoadCore();enterApp();toast('خوش آمدید '+name,'ok');
+  }finally{if(btn){btn.disabled=false;btn.textContent='ثبت‌نام'}}
+});
+
+const doLogin=lock(async function(){
+  const btn=document.getElementById('loginBtn');
+  if(btn){btn.disabled=true;btn.textContent='در حال ورود...'}
+  try{
+    const email=String(document.getElementById('loginEmail')?.value||'').trim().toLowerCase();
+    const pass=String(document.getElementById('loginPass')?.value||'');
+    if(!email||!pass){toast('ایمیل و پسورد را وارد کنید','warn');return}
+    if(!window.supabase||!sb){toast('اتصال دیتابیس آماده نیست؛ اینترنت را بررسی و دوباره تلاش کنید','err');return}
+    let adminResult;
+    try{adminResult=await withTimeout(sb.from('admins').select('*').eq('email',email).maybeSingle(),18000)}
+    catch(e){toast('اتصال به سرور پاسخ نداد؛ اینترنت را بررسی کنید','err');console.error('admin login request',e);return}
+    const {data:admin,error:adminErr}=adminResult||{};
+    if(adminErr){console.error('admin login',adminErr);toast('خطای ورود: '+(adminErr.message||'دیتابیس'),'err');return}
+    if(admin){
+      if(String(admin.pass??'')!==pass){toast('رمز مدیر اشتباه است','err');return}
+      adminLogged=true;settings.currentAdminId=admin.id;settings.currentUserId=null;
+      localStorage.setItem('omid_admin_uid',JSON.stringify(admin.id));localStorage.removeItem('omid_uid');
+      document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');
+      document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');
+      renderAdminNav();renderAdmin('products');
+      await dbLoadCore();renderAdmin(currentAdminTab);toast('ورود مدیر موفق شد','ok');return;
+    }
+    let userResult;
+    try{userResult=await withTimeout(sb.from('users').select('*').eq('email',email).maybeSingle(),18000)}
+    catch(e){toast('اتصال به سرور پاسخ نداد؛ اینترنت را بررسی کنید','err');console.error('user login request',e);return}
+    const {data:user,error:userErr}=userResult||{};
+    if(userErr){console.error('user login',userErr);toast('خطای ورود: '+(userErr.message||'دیتابیس'),'err');return}
+    if(!user){toast('این ایمیل ثبت نشده است','err');return}
+    if(String(user.pass??'')!==pass){toast('پسورد اشتباه است','err');return}
+    settings.currentUserId=user.id;settings.currentAdminId=null;adminLogged=false;
+    localStorage.setItem('omid_uid',JSON.stringify(user.id));localStorage.removeItem('omid_admin_uid');
+    await dbLoadCore();enterApp();toast('خوش آمدید '+(user.name||''),'ok');
+  }catch(e){console.error('login failed',e);toast('ورود انجام نشد: '+(e?.message||'خطای نامشخص'),'err')}
+  finally{if(btn){btn.disabled=false;btn.textContent='ورود به حساب'}}
+});
+
+document.addEventListener('DOMContentLoaded',()=>{['loginEmail','loginPass'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doLogin()}})})});
+
+function enterApp(){
+  currentUserObj=users.find(u=>u.id===settings.currentUserId);
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('bottomNav').classList.remove('hidden');
+  document.getElementById('home').classList.remove('hidden');
+  document.getElementById('detail').classList.add('hidden');
+  document.getElementById('admin').classList.add('hidden');
+  render();
+}
+function logout(){settings.currentUserId=null;settings.currentAdminId=null;adminLogged=false;currentUserObj=null;localStorage.removeItem('omid_uid');localStorage.removeItem('omid_admin_uid');document.getElementById('app').classList.add('hidden');document.getElementById('bottomNav').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');document.getElementById('loginPass').value='';authTab('login');toast('خارج شدید','ok')}
+
+/* ================= RENDER ================= */
+function render(){
+  const u=users.find(x=>x.id===settings.currentUserId);
+  if(!u){
+    document.getElementById('hello').textContent='سلام مدیر 👋';
+    document.getElementById('cardName').textContent='مدیر سیستم';
+    document.getElementById('cardHolder').textContent='مدیر سیستم';
+    document.getElementById('balance').innerHTML='AFN '+faNum(0);
+    document.getElementById('cardAvatarSlot').innerHTML='<div class="avatar-fallback">م</div>';
+    document.getElementById('cardNumber').textContent='•••• 0000 0000 0000';
+  }else{
+    currentUserObj=u;
+    document.getElementById('hello').textContent='سلام، '+u.name+' 👋';
+    document.getElementById('cardAvatarSlot').innerHTML=u.photo?`<img src="${u.photo}">`:`<div class="avatar-fallback">${esc((u.name||'ک').slice(0,1))}</div>`;
+    document.getElementById('cardName').textContent=u.name;
+    document.getElementById('cardHolder').textContent=u.name;
+    document.getElementById('cardNumber').textContent=maskCard(u.card);
+    const afn=Number(u.balance||0);
+    document.getElementById('balance').innerHTML=`${faNum(afn)} AFN <span style="font-size:12px;opacity:.85">· ${faNum(toman(afn))} تومان</span>`;
+  }
+  let list=products.filter(p=>p.active);
+  if(!list.length)list=DEFAULT_PRODUCTS;
+  document.getElementById('services').innerHTML=list.map(p=>`<button class="service" onclick="openProduct('${esc(p.id)}')">${imageMarkup(p)}<span>${esc(p.name)}</span></button>`).join('');
+  renderRecent();renderBanners();renderBottomNav();
+}
+function statusBadge(st){if(st==='تأیید شد')return '<span class="badge ok">تأیید شد</span>';if(st==='رد شد')return '<span class="badge bad">رد شد</span>';return '<span class="badge wait">در انتظار بررسی</span>'}
+function renderRecent(){
+  let el=document.getElementById('recentOrders');
+  let my=orders.filter(o=>o.userId===settings.currentUserId);
+  if(!my.length){el.innerHTML='هنوز درخواستی ثبت نشده است.';document.getElementById('toggleOrdersBtn').style.display='none';return}
+  document.getElementById('toggleOrdersBtn').style.display='';
+  let list=showAllOrders?my.slice().reverse():my.slice(-1).reverse();
+  el.innerHTML=list.map(o=>`<div class="listitem" onclick="showReceipt(orders.find(x=>String(x.id)==='${safeActionId(o.id)}'))"><div><b>${esc(o.product)}</b><small>${esc(o.date)} · ${statusBadge(o.status)}</small></div><div style="text-align:left"><b>${faNum(o.amount)} AFN</b></div></div>`).join('');
+  document.getElementById('toggleOrdersBtn').textContent=showAllOrders?'دیدن کمتر':'دیدن بیشتر';
+}
+function toggleAllOrders(){showAllOrders=!showAllOrders;renderRecent()}
+function renderBanners(){
+  const el=document.getElementById('bannerRail');if(!el)return;
+  const list=banners.filter(x=>x.image&&String(x.image).trim());
+  if(!list.length){el.innerHTML='';clearInterval(window._bt);return}
+  el.innerHTML=list.map(x=>`<div class="banner-tile" style="--banner-bg:url('${String(x.image).replace(/'/g,'%27')}')" onclick="showBannerFull('${esc(x.id)}')"><img src="${x.image}" alt="${esc(x.title||'بنر امید نت')}" loading="lazy" onerror="this.closest('.banner-tile').style.display='none'"><span>${esc(x.title||'OMID NET')}</span></div>`).join('');
+  clearInterval(window._bt);
+  if(el.children.length>1){let i=0;window._bt=setInterval(()=>{if(!el.children.length)return;i=(i+1)%el.children.length;el.scrollTo({left:el.children[i].offsetLeft-el.offsetLeft,behavior:'smooth'})},3500)}
+}
+function showBannerFull(id){
+  let b=banners.find(x=>String(x.id)===String(id));if(!b)return;
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="this.remove()"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><h3>${esc(b.title||'بنر')}</h3><button class="close" onclick="document.getElementById('modalRoot').innerHTML=''">×</button></div><div style="position:relative;overflow:hidden;border-radius:14px;background:#0a6f72;width:100%;aspect-ratio:16/9"><img src="${b.image}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill"></div></div></div>`;
+}
+function renderBottomNav(){
+  let nav=document.getElementById('bottomNav');
+  nav.innerHTML=`<button onclick="goHome()">${iconFor('home','<span class="bn-ico">🏠</span>')}خانه</button><button onclick="showWallet()">${iconFor('wallet','<span class="bn-ico">👛</span>')}کیف پول</button><button onclick="showBankCards()">${iconFor('cards','<span class="bn-ico">💳</span>')}کارت‌ها</button><button onclick="showSupport()">${iconFor('support','<span class="bn-ico">📞</span>')}پشتیبانی</button>`;
+}
+
+function openDrawer(){
+  let u=currentUserObj||{name:adminLogged?'مدیر سیستم':'کاربر',photo:'',city:'کابل'};
+  let d=document.querySelector('.drawer');
+  d.innerHTML=`<div class="drawer-head"><div class="dh-top"><button style="background:transparent;color:#fff;font-size:22px" onclick="closeDrawer()">☰</button>${u.photo?`<img class="dh-avatar" src="${u.photo}">`:`<div class="dh-avatar" style="display:grid;place-items:center;background:#ffffff33;font-weight:bold">${esc((u.name||'ک').slice(0,1))}</div>`}</div><div class="dh-name">${esc(u.name)}</div><div class="dh-role">${adminLogged?'مدیر سیستم':'کاربر امید نت'}</div><div class="dh-loc">📍 ${esc(u.city||'کابل')}</div></div><div class="drawer-body">${adminLogged?`<button class="drawer-item" onclick="closeDrawer();showAdminFromDrawer()"><span class="di-ico">${iconFor('admin','⚙')}</span><span>پنل مدیریت</span></button>`:''}<button class="drawer-item" onclick="showProfile();closeDrawer()"><span class="di-ico">${iconFor('profile','👤')}</span><span>پروفایل کاربر</span></button><button class="drawer-item" onclick="showWallet();closeDrawer()"><span class="di-ico">${iconFor('wallet','👛')}</span><span>کیف پول</span></button><button class="drawer-item" onclick="showBankCards();closeDrawer()"><span class="di-ico">${iconFor('cards','💳')}</span><span>کارت‌های بانکی</span></button><button class="drawer-item" onclick="showSupport();closeDrawer()"><span class="di-ico">${iconFor('support','📞')}</span><span>پشتیبانی</span></button><button class="drawer-item" onclick="showMyOrders();closeDrawer()"><span class="di-ico">${iconFor('orders','🛍')}</span><span>تاریخچه سفارشات</span></button><button class="drawer-item" onclick="showMyTransfers();closeDrawer()"><span class="di-ico">${iconFor('transfer','↔')}</span><span>تاریخچه حواله‌ها</span></button><button class="drawer-item" onclick="showMyDeposits();closeDrawer()"><span class="di-ico">${iconFor('deposits','🧾')}</span><span>تاریخچه فیش‌ها</span></button><button class="drawer-item" onclick="showAbout();closeDrawer()"><span class="di-ico">${iconFor('about','ℹ')}</span><span>درباره</span></button><div style="text-align:center;color:var(--muted);font-size:11px;margin:14px 0 6px">شبکه‌های اجتماعی</div><div class="drawer-social"><a class="wa" href="${supportList.find(s=>s.phone)?'https://wa.me/'+normalizeWhatsAppNumber(supportList.find(s=>s.phone).phone):'#'}" onclick="return openWhatsApp('${normalizeWhatsAppNumber(supportList.find(s=>s.phone)?.phone||'')}',event)" rel="noopener noreferrer" aria-label="واتساپ پشتیبانی">📱</a><a class="tg" href="${supportList.find(s=>s.telegram)?'tg://resolve?domain='+encodeURIComponent(supportList.find(s=>s.telegram).telegram.replace(/^@/,'').replace(/^https?:\/\/(www\.)?t\.me\//,'').replace(/\/$/,'')):'#'}">✈</a></div><button class="drawer-logout" onclick="logout()">🚪 خروج از حساب</button><div class="drawer-version">نسخه ۱.۰.۰</div></div>`;
+  document.getElementById('drawerBack').classList.remove('hidden');
+}
+function closeDrawer(e){if(!e||e.target.id==='drawerBack'||e.type==='click')document.getElementById('drawerBack').classList.add('hidden')}
+function showAdminFromDrawer(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');renderAdminNav();renderAdmin(currentAdminTab||'products')}
+function goHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('detail').classList.add('hidden');document.getElementById('admin').classList.add('hidden');document.getElementById('modalRoot').innerHTML='';document.getElementById('drawerBack').classList.add('hidden');if(!adminLogged)render()}
+
+/* ================= PROFILE / WALLET / CARDS / SUPPORT ================= */
+function showProfile(){const u=currentUserObj;if(!u)return;document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('detailTitle').textContent='پروفایل کاربر';document.getElementById('detailIcon').innerHTML=iconFor('profile','👤');document.getElementById('detailSub').textContent='ویرایش اطلاعات و رنگ برنامه';const theme=localStorage.getItem('omid_theme_'+String(settings.currentUserId))||localStorage.getItem('omid_theme')||'teal';document.getElementById('detailBody').innerHTML=`<div class="formgrid"><div class="field"><label>نام کاربر</label><input id="profileName" value="${esc(u.name)}"></div><div class="field"><label>شماره کارت خصوصی (توسط سیستم)</label><div class="row"><input id="profileCard" readonly value="${esc(u.card||'') }" style="flex:2"><button class="copybtn" onclick="copyText(${JSON.stringify(String(u.card||''))},'کاپی شد')">کاپی</button></div></div><div class="field"><label>رنگ پس‌زمینه برنامه</label><div class="theme-options">${[['teal','#087f83','فیروزه‌ای'],['blue','#2563a6','آبی'],['purple','#7650a8','بنفش'],['rose','#b34f78','صورتی'],['green','#37835b','سبز']].map(([v,c,l])=>`<button class="theme-dot ${theme===v?'selected':''}" title="${l}" aria-label="${l}" style="background:${c}" onclick="setAppTheme('${v}')"></button>`).join('')}</div></div><div class="field"><label>تعویض تصویر</label><input id="profilePhotoInput" type="file" accept="image/*"></div><button class="primary" onclick="saveProfile()">ذخیره</button></div>`}
+function setAppTheme(v){if(!['teal','blue','purple','rose','green'].includes(v))return;const key=settings.currentUserId?'omid_theme_'+String(settings.currentUserId):'omid_theme';localStorage.setItem(key,v);applyAppTheme();showProfile()}
+function applyAppTheme(){const key=settings.currentUserId?'omid_theme_'+String(settings.currentUserId):'omid_theme';document.body.dataset.theme=localStorage.getItem(key)||localStorage.getItem('omid_theme')||'teal'}
+const saveProfile=lock(async function(){const u=currentUserObj;if(!u)return;let name=document.getElementById('profileName').value.trim()||u.name,f=document.getElementById('profilePhotoInput').files[0],photo=u.photo;if(f){photo=await compressImage(f,400,.8)}await dbUpdate('users',{name,photo},'id',u.id);await dbLoadCore();render();goHome();toast('ذخیره شد','ok')});
+
+function showWallet(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('detailTitle').textContent='کیف پول';document.getElementById('detailIcon').innerHTML=iconFor('wallet','👛');document.getElementById('detailSub').textContent='مدیریت موجودی';const u=currentUserObj;const afn=Number(u?.balance||0);document.getElementById('detailBody').innerHTML=`<div class="panel"><h3>موجودی فعلی</h3><h2 style="margin:4px 0">${faNum(afn)} AFN</h2><div class="muted">معادل تومان: ${faNum(toman(afn))} تومان</div><div class="field" style="margin-top:12px"><label>شماره کارت خصوصی شما</label><div class="row"><input readonly value="${esc(u?.card||'')}" style="direction:ltr;text-align:left;flex:1"><button class="primary" onclick="copyText(${JSON.stringify(String(u?.card||''))},'شماره کارت خصوصی کاپی شد')">کاپی شماره</button></div></div><div class="action-grid"><button onclick="showBankSlipForm()">＋ فیش بانکی</button><button onclick="showManualTopup()">درخواست از مدیر</button></div></div>`}
+function showBankSlipForm(){document.getElementById('detailBody').innerHTML=`<div class="panel"><h3>افزایش موجودی با فیش بانکی</h3><div class="formgrid"><div class="field"><label>مبلغ به تومان</label><input id="depositToman" type="number" min="1"></div><div class="field"><label>شماره تراکنش</label><input id="depositRef"></div><div class="field"><label>آپلود فیش</label><input id="depositImage" type="file" accept="image/*"></div><button class="primary" id="depBtn" onclick="submitDeposit()">ارسال فیش</button></div></div>`}
+const submitDeposit=lock(async function(){let btn=document.getElementById('depBtn');if(btn)btn.disabled=true;try{let amount=Number(document.getElementById('depositToman').value)||0,ref=document.getElementById('depositRef').value.trim(),f=document.getElementById('depositImage').files[0];if(amount<=0||!ref||!f){toast('فیلدها را تکمیل کنید','warn');return}let image=await compressImage(f,800,.75);let u=currentUserObj;let ok=await dbInsert('deposits',{user_id:settings.currentUserId,user_name:u?.name||'',user_card:u?.card||'',toman:amount,afn:afnFromToman(amount),ref,image,status:'در انتظار بررسی'});if(ok){await dbLoadCore();toast('فیش ارسال شد','ok');showWallet()}}finally{if(btn)btn.disabled=false}});
+function showManualTopup(){const u=currentUserObj;document.getElementById('detailBody').innerHTML=`<div class="panel"><h3>درخواست افزایش موجودی از مدیر</h3><p class="muted">پس از ثبت، واتساپ مدیر باز می‌شود.</p><div class="formgrid"><div class="field"><label>مبلغ (افغانی)</label><input id="reqTopup" type="number" min="1"></div><div class="field"><label>شماره کارت شما</label><input id="reqCard" readonly value="${esc(u?.card||'')}"></div><button class="primary" id="reqBtn" onclick="submitManualTopup()">ارسال درخواست</button></div></div>`}
+const submitManualTopup=lock(async function(){let btn=document.getElementById('reqBtn');if(btn)btn.disabled=true;try{let n=Number(document.getElementById('reqTopup').value)||0;if(n<=0){toast('مبلغ معتبر','warn');return}let card=String(currentUserObj?.card||'');let tx=genTx(),u=currentUserObj;let ok=await dbInsert('deposits',{user_id:settings.currentUserId,user_name:u?.name||'',user_card:card,toman:toman(n),afn:n,ref:'درخواست مستقیم #'+tx,image:'',status:'در انتظار بررسی'});if(!ok)return;await dbLoadCore();let admin=admins.find(a=>a.phone);let text=`سلام مدیر،\nدرخواست افزایش موجودی:\nنام: ${u?.name||'-'}\nکارت: ${card||'-'}\nمبلغ: ${n} افغانی\nشماره تراکنش: ${tx}`;if(admin&&admin.phone){window.open('https://wa.me/'+normalizeWhatsAppNumber(admin.phone)+'?text='+encodeURIComponent(text),'_blank')}else toast('مدیر شماره واتساپ ثبت نکرده','warn');toast('درخواست ثبت شد','ok');showWallet()}finally{if(btn)btn.disabled=false}});
+
+function showBankCards(){
+  document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');
+  document.getElementById('detailTitle').textContent='کارت‌های بانکی';document.getElementById('detailIcon').innerHTML=iconFor('cards','💳');document.getElementById('detailSub').textContent='کارت‌های ادمین';
+  if(!bankCards.length){document.getElementById('detailBody').innerHTML='<div class="panel muted">هنوز کارت بانکی ثبت نشده.</div>';return}
+  document.getElementById('detailBody').innerHTML=bankCards.map(c=>`
+    <div class="bankcard3d">
+      <div class="bc3">
+        <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1">
+          <span style="font-size:12px;opacity:.9">${esc(c.bank||'BANK')}</span>
+          <div class="bc-chip"></div>
+        </div>
+        <div class="bc-num">${esc(c.number||'•••• •••• •••• 0000')}</div>
+        <div class="bc-row">
+          <div class="bc-holder">${esc(c.holder||'—')}</div>
+          <button class="copybtn" onclick="copyText('${esc(c.number)}','کاپی شد')">کاپی کارت</button>
+        </div>
+        ${c.shaba?`<div class="bc-sh">${esc(c.shaba)}</div><div style="text-align:right;margin-top:8px"><button class="copybtn" onclick="copyText('${esc(c.shaba)}','شبا کاپی شد')">کاپی شبا</button></div>`:''}
+      </div>
+    </div>`).join('');
+}
+function normalizeWhatsAppNumber(raw){
+  let v=String(raw??'').trim()
+    .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[＋]/g,'+');
+  const hadInternationalPrefix=v.startsWith('+')||v.startsWith('00');
+  v=v.replace(/[^0-9]/g,'');
+  if(v.startsWith('00'))v=v.slice(2);
+  else if(!hadInternationalPrefix && v.startsWith('0') && v.length>=10){
+    // Iran local mobile format: 09xxxxxxxxx -> 989xxxxxxxxx.
+    if(v.startsWith('09')&&v.length===11)v='98'+v.slice(1);
+  }
+  // wa.me requires digits only, including the country calling code.
+  return v.length>=8&&v.length<=15?v:'';
+}
+function openWhatsApp(raw,event){
+  if(event){event.preventDefault();event.stopPropagation();}
+  const phone=normalizeWhatsAppNumber(raw);
+  if(!phone){toast('شماره واتساپ معتبر نیست؛ کد کشور را هم وارد کنید','warn');return false;}
+  const url='https://wa.me/'+phone;
+  // Navigate in the current browsing context: more reliable in Android WebViews
+  // than window.open(), which is commonly blocked as a popup.
+  window.location.href=url;
+  return false;
+}
+function showSupport(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('detailTitle').textContent='پشتیبانی';document.getElementById('detailIcon').innerHTML=iconFor('support','📞');document.getElementById('detailSub').textContent='تماس با ما';if(!supportList.length){document.getElementById('detailBody').innerHTML='<div class="panel muted">شماره‌ای ثبت نشده.</div>';return}document.getElementById('detailBody').innerHTML=supportList.map(s=>{const phone=normalizeWhatsAppNumber(s.phone);const tg=String(s.telegram||'').trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?t\.me\//,'').replace(/\/$/,'');return `<div class="panel"><b>${esc(s.name)}</b><div class="muted">${esc(s.phone||'')}</div><div class="row" style="margin-top:9px">${phone?`<a class="primary" style="text-decoration:none;text-align:center;flex:1" href="https://wa.me/${phone}" onclick="return openWhatsApp('${phone}',event)" rel="noopener noreferrer">باز کردن واتساپ</a>`:''}${tg?`<a class="secondary" style="text-decoration:none;text-align:center;flex:1" href="tg://resolve?domain=${encodeURIComponent(tg)}">باز کردن تلگرام</a>`:''}</div></div>`}).join('')}
+function showAbout(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('detailTitle').textContent='درباره';document.getElementById('detailIcon').innerHTML=iconFor('about','ℹ');document.getElementById('detailSub').textContent='OMID NET';document.getElementById('detailBody').innerHTML=`<div class="panel"><h3>OMID NET</h3><p class="muted">${esc(settings.aboutText||'OMID NET - خدمات پرداخت، اعتبار، اینترنت و حواله')}</p></div>`}
+
+/* ================= PRODUCTS ================= */
+function openProduct(id){
+  let p=products.find(x=>x.id===id)||{id,name:id,emoji:'✦',packages:[],packageMode:'manual'};
+  currentProduct=p;
+  document.getElementById('home').classList.add('hidden');document.getElementById('admin').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');
+  document.getElementById('detailIcon').innerHTML=imageMarkup(p,true);
+  document.getElementById('detailTitle').textContent=p.name;document.getElementById('detailSub').textContent='فرم ثبت درخواست';
+  let body=document.getElementById('detailBody');
+  if(id==='transfer'){openTransferPage();return}
+  if(id==='af-credit'||id==='ir-credit'){openCreditForm(id==='ir-credit'?'ایران':'افغانستان');return}
+  if(id==='af-net'||id==='ir-net'||id==='calls'){body.innerHTML=internetMarkup(p);return}
+  if(id==='hesabpay'||id==='momo'){body.innerHTML=hesabMomoForm(p);return}
+  if(p.packageMode==='packages'){
+    body.innerHTML=`<p class="muted">بسته را انتخاب کنید.</p>`+(p.packages.length?p.packages.map((x,i)=>`<div class="package" onclick="choosePackage(${i})"><div class="pk-left"><div class="pk-icon">${p.icon?`<img src="${imgSrc(p.icon)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc(p.emoji||'🎮')}</div><div><strong>${esc(x.name)}</strong><small>قیمت فروش: ${x.priceUnit==='IRR'?faNum(x.price)+' تومان':faNum(x.price)+' AFN'} ${x.priceUnit==='IRR'?'':`· ${faNum(toman(x.price))} تومان`}</small></div></div><button class="primary">انتخاب</button></div>`).join(''):'<div class="conversion">بسته‌ای ثبت نشده.</div>');
+    return;
+  }
+  body.innerHTML=`<div class="formgrid"><div class="field"><label>شماره / آیدی</label><input id="account"></div><div class="field"><label>واحد</label><select id="amountUnit" onchange="showAmountConversion()"><option value="AFN">افغانی</option><option value="IRR">تومان</option></select></div><div class="field"><label>مبلغ</label><input id="amount" type="number" min="1" oninput="showAmountConversion()"></div><div id="amountConversion" class="conversion"></div><button class="primary" id="submitBtn" onclick="submitOrder('general')">ثبت سفارش</button></div>`;
+}
+function showAmountConversion(){let v=Number(document.getElementById('amount')?.value||0),unit=document.getElementById('amountUnit')?.value||'AFN',el=document.getElementById('amountConversion');if(!el)return;el.innerHTML=unit==='IRR'?`معادل افغانی: ${faNum(afnFromToman(v))} AFN`:`معادل تومان: ${faNum(toman(v))} تومان`}
+function choosePackage(i){let x=currentProduct.packages[i];document.getElementById('detailBody').innerHTML=`<div class="panel"><h3>${esc(x.name)}</h3><p>قیمت: <b>${x.priceUnit==='IRR'?faNum(x.price)+' تومان':faNum(x.price)+' AFN'}</b></p><div class="field"><label>شماره / آیدی</label><input id="account"></div><button class="primary" style="width:100%;margin-top:12px" id="submitBtn" onclick="submitOrder('package',${i})">ثبت سفارش</button></div>`}
+
+const submitOrder=lock(async function(kind,pi){
+  const u=currentUserObj;if(!u){toast('ابتدا با کاربر وارد شوید','warn');return}
+  let btn=document.getElementById('submitBtn');if(btn)btn.disabled=true;
+  try{
+    let amount,account=document.getElementById('account')?.value.trim()||'';
+    if(!account){toast('شماره یا آیدی','warn');return}
+    if(kind==='package'){let x=currentProduct.packages[pi];amount=x.priceUnit==='IRR'?afnFromToman(x.price):Number(x.price)}
+    else{let v=Number(document.getElementById('amount').value)||0;let unit=document.getElementById('amountUnit')?.value||'AFN';amount=unit==='IRR'?afnFromToman(v):v}
+    if(amount<=0){toast('مبلغ','warn');return}
+    if((u.balance||0)<amount){toast('موجودی کافی نیست','err');return}
+    let product=currentProduct.name+(kind==='package'?' - '+currentProduct.packages[pi].name:''),tx=genTx();
+    await dbUpdate('users',{balance:Number(u.balance)-amount},'id',u.id);
+    const {data:o,error}=await sb.from('orders').insert([{user_id:u.id,user_name:u.name,user_card:u.card||'',product,kind,amount,account,status:'در انتظار بررسی',tx_number:tx}]).select().single();
+    if(error){await dbUpdate('users',{balance:Number(u.balance)},'id',u.id);toast('خطا: '+error.message,'err');return}
+    toast('خرید با موفقیت انجام شد ✅','ok');
+    await dbLoadCore();render();showReceipt({...o,userId:u.id,date:new Date(o.created_at).toLocaleString('fa-IR')});
+  }finally{if(btn)btn.disabled=false}
+});
+function hesabMomoForm(p){return `<div class="formgrid"><div class="field"><label>شماره حساب ${esc(p.name)}</label><input id="account"></div><div class="field"><label>نام صاحب حساب</label><input id="holder"></div><div class="field"><label>واحد</label><select id="amountUnit" onchange="showAmountConversion()"><option value="AFN">افغانی</option><option value="IRR">تومان</option></select></div><div class="field"><label>مبلغ</label><input id="amount" type="number" min="1" oninput="showAmountConversion()"></div><div id="amountConversion" class="conversion"></div><button class="primary" id="submitBtn" onclick="submitAccountOrder()">ثبت درخواست</button></div>`}
+const submitAccountOrder=lock(async function(){
+  const u=currentUserObj;if(!u){toast('ابتدا با کاربر وارد شوید','warn');return}
+  let btn=document.getElementById('submitBtn');if(btn)btn.disabled=true;
+  try{
+    let account=document.getElementById('account').value.trim(),holder=document.getElementById('holder').value.trim(),v=Number(document.getElementById('amount').value)||0,unit=document.getElementById('amountUnit').value,amount=unit==='IRR'?afnFromToman(v):v;
+    if(!account||!holder||amount<=0){toast('فیلدها','warn');return}
+    if((u.balance||0)<amount){toast('موجودی کافی نیست','err');return}
+    let tx=genTx();
+    await dbUpdate('users',{balance:Number(u.balance)-amount},'id',u.id);
+    const {data:o,error}=await sb.from('orders').insert([{user_id:u.id,user_name:u.name,user_card:u.card||'',product:currentProduct.name,kind:'account',amount,account,status:'در انتظار بررسی',tx_number:tx,payload:{holder}}]).select().single();
+    if(error){await dbUpdate('users',{balance:Number(u.balance)},'id',u.id);toast('خطا: '+error.message,'err');return}
+    toast('خرید با موفقیت انجام شد ✅','ok');
+    await dbLoadCore();render();showReceipt({...o,userId:u.id,date:new Date(o.created_at).toLocaleString('fa-IR')});
+  }finally{if(btn)btn.disabled=false}
+});
+function internetMarkup(p){let country=p.id==='ir-net'?'ir':'af',nets=networks.filter(n=>n.country===country&&n.active!==false);if(!nets.length){nets=country==='ir'?[{id:'ir-mci',name:'همراه اول'},{id:'ir-irancell',name:'ایرانسل'},{id:'ir-rightel',name:'رایتل'}]:[{id:'af-ros',name:'روشن'},{id:'af-et',name:'اتصالات'},{id:'af-aw',name:'افغان بیسیم'},{id:'af-sa',name:'سلام'},{id:'af-at',name:'اتما'}]}return `<p class="muted">شبکه را انتخاب کنید:</p><div class="network-grid" id="internetNetworks">${nets.map(n=>`<button class="net-card" data-id="${esc(n.id)}" onclick="selectInternetNetwork('${esc(n.id)}')"><span class="net-logo">${n.icon?`<img src="${n.icon}">`:esc(n.name.slice(0,1))}</span>${esc(n.name)}</button>`).join('')}</div><div id="internetPackages" class="muted">یک شبکه را انتخاب کنید.</div>`}
+function selectInternetNetwork(id){document.querySelectorAll('#internetNetworks .net-card').forEach(x=>x.classList.toggle('on',x.dataset.id===id));let net=networks.find(n=>n.id===id)||{name:id,id};let list=(currentProduct.packages||[]).filter(x=>(x.network||'')===net.name||(x.network||'')===net.id);document.getElementById('internetPackages').innerHTML=list.length?list.map((x,i)=>`<div class="package" onclick="chooseNetworkPackage('${esc(net.name)}',${i})"><div class="pk-left"><div class="pk-icon">${net.icon?`<img src="${net.icon}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc(net.name.slice(0,1))}</div><div><strong>${esc(x.name)}</strong><small>${x.priceUnit==='IRR'?faNum(x.price)+' تومان':faNum(x.price)+' AFN'}</small></div></div><button class="primary">انتخاب</button></div>`).join(''):'<p class="muted">بسته‌ای ثبت نشده.</p>'}
+function chooseNetworkPackage(net,index){let x=currentProduct.packages.filter(z=>(z.network||'')===net)[index];document.getElementById('internetPackages').innerHTML=`<div class="panel"><h3>${esc(x.name)} · ${esc(net)}</h3><p>${x.priceUnit==='IRR'?faNum(x.price)+' تومان':faNum(x.price)+' AFN'}</p><div class="field"><label>شماره موبایل</label><input id="account" inputmode="tel"></div><button class="primary" style="width:100%;margin-top:12px" id="submitBtn" onclick="submitNetworkOrder('${esc(net)}',${index})">ثبت سفارش</button></div>`}
+const submitNetworkOrder=lock(async function(net,index){
+  const u=currentUserObj;if(!u){toast('ابتدا با کاربر وارد شوید','warn');return}
+  let btn=document.getElementById('submitBtn');if(btn)btn.disabled=true;
+  try{
+    let target=document.getElementById('account').value.trim(),x=currentProduct.packages.filter(z=>(z.network||'')===net)[index];
+    if(!target){toast('شماره','warn');return}
+    let amtAfn=x.priceUnit==='IRR'?afnFromToman(x.price):x.price;
+    if(!x||(u.balance||0)<amtAfn){toast('موجودی کافی نیست','err');return}
+    let tx=genTx();
+    await dbUpdate('users',{balance:Number(u.balance)-amtAfn},'id',u.id);
+    const {data:o,error}=await sb.from('orders').insert([{user_id:u.id,user_name:u.name,user_card:u.card||'',product:currentProduct.name+' - '+x.name,kind:'internet',amount:amtAfn,account:target,status:'در انتظار بررسی',tx_number:tx,payload:{network:net}}]).select().single();
+    if(error){await dbUpdate('users',{balance:Number(u.balance)},'id',u.id);toast('خطا: '+error.message,'err');return}
+    toast('خرید با موفقیت انجام شد ✅','ok');
+    await dbLoadCore();render();showReceipt({...o,userId:u.id,date:new Date(o.created_at).toLocaleString('fa-IR')});
+  }finally{if(btn)btn.disabled=false}
+});
+function detectNetwork(type,value){let n=String(value||'').replace(/\D/g,'');if(type==='ir'){n=n.replace(/^98/,'0');let p=n.slice(0,4);if(['0910','0911','0912','0913','0914','0915','0916','0917','0918','0919'].includes(p))return 'همراه اول';if(['0901','0902','0903','0904','0905','0930','0933','0935','0936','0937','0938','0939'].includes(p))return 'ایرانسل';if(['0920','0921','0922'].includes(p))return 'رایتل';return ''}n=n.replace(/^93/,'0');return ({'079':'روشن','072':'روشن','073':'روشن','078':'اتصالات','077':'اتصالات','076':'اتصالات','070':'افغان بیسیم','071':'افغان بیسیم','074':'سلام','075':'اتما'})[n.slice(0,3)]||''}
+function openCreditForm(country){let ir=country==='ایران',nets=networks.filter(n=>n.country===(ir?'ir':'af')&&n.active!==false);if(!nets.length){nets=ir?[{name:'همراه اول'},{name:'ایرانسل'},{name:'رایتل'}]:[{name:'روشن'},{name:'اتصالات'},{name:'افغان بیسیم'},{name:'سلام'},{name:'اتما'}]}document.getElementById('detailBody').innerHTML=`<div class="network-grid" id="creditNetworks">${nets.map(n=>`<div class="net-card" data-net="${esc(n.name)}"><span class="net-logo">${n.icon?`<img src="${n.icon}">`:esc(n.name.slice(0,1))}</span>${esc(n.name)}</div>`).join('')}</div><div class="formgrid"><div class="field"><label>شماره موبایل</label><input id="creditPhone" inputmode="tel" oninput="autoCredit('${ir?'ir':'af'}',this.value)"></div><div id="detected" class="muted">شبکه با پیش‌شماره تشخیص داده می‌شود.</div><div class="field"><label>مبلغ (${ir?'تومان':'افغانی'})</label><input id="creditAmount" type="number" min="1" oninput="creditConversion('${ir?'ir':'af'}')"></div><div id="creditConvert" class="conversion"></div><button class="primary" id="submitBtn" onclick="submitCredit('${country}')">ارسال سفارش</button></div>`}
+function creditConversion(type){let n=Number(document.getElementById('creditAmount')?.value||0);document.getElementById('creditConvert').textContent=type==='ir'?`معادل افغانی: ${faNum(afnFromToman(n))} AFN`:`معادل تومان: ${faNum(toman(n))} تومان`}
+function autoCredit(type,v){let n=detectNetwork(type,v);document.querySelectorAll('#creditNetworks .net-card').forEach(x=>x.classList.toggle('on',x.dataset.net===n));document.getElementById('detected').textContent=n?'✓ '+n:'پیش‌شماره شناخته نشد.'}
+const submitCredit=lock(async function(country){
+  const u=currentUserObj;if(!u){toast('ابتدا با کاربر وارد شوید','warn');return}
+  let btn=document.getElementById('submitBtn');if(btn)btn.disabled=true;
+  try{
+    let phone=document.getElementById('creditPhone').value.trim(),net=document.querySelector('#creditNetworks .net-card.on')?.dataset.net,raw=Number(document.getElementById('creditAmount').value)||0,amount=country==='ایران'?afnFromToman(raw):raw;
+    if(!net||amount<=0||!phone){toast('فیلدها','warn');return}
+    if((u.balance||0)<amount){toast('موجودی کافی نیست','err');return}
+    let tx=genTx();
+    await dbUpdate('users',{balance:Number(u.balance)-amount},'id',u.id);
+    const {data:o,error}=await sb.from('orders').insert([{user_id:u.id,user_name:u.name,user_card:u.card||'',product:'کریدت '+country+' - '+net,kind:'credit',amount,account:phone,status:'در انتظار بررسی',tx_number:tx,payload:{network:net,phone,enteredAmount:raw,country}}]).select().single();
+    if(error){await dbUpdate('users',{balance:Number(u.balance)},'id',u.id);toast('خطا: '+error.message,'err');return}
+    toast('خرید با موفقیت انجام شد ✅','ok');
+    await dbLoadCore();render();showReceipt({...o,userId:u.id,date:new Date(o.created_at).toLocaleString('fa-IR')});
+  }finally{if(btn)btn.disabled=false}
+});
+function openTransferPage(){document.getElementById('detailTitle').textContent='حواله پول';document.getElementById('detailIcon').innerHTML=iconFor('transfer','💸');document.getElementById('detailSub').textContent='کشور مقصد';document.getElementById('detailBody').innerHTML=`<div class="transfer-btns"><button id="tb-ir" onclick="selectTransferCountry('ایران')"><span class="flag">🇮🇷</span>ایران</button><button id="tb-af" onclick="selectTransferCountry('افغانستان')"><span class="flag">🇦🇫</span>افغانستان</button><button id="tb-tr" onclick="selectTransferCountry('ترکیه')"><span class="flag">🇹🇷</span>ترکیه</button></div><div id="transferFormArea"></div>`}
+function selectTransferCountry(country){
+  ['ir','af','tr'].forEach(k=>document.getElementById('tb-'+k).classList.remove('on'));
+  if(country==='ایران')document.getElementById('tb-ir').classList.add('on');
+  if(country==='افغانستان')document.getElementById('tb-af').classList.add('on');
+  if(country==='ترکیه')document.getElementById('tb-tr').classList.add('on');
+  if(country==='افغانستان'){document.getElementById('transferFormArea').innerHTML=`<div class="panel"><h3>حواله افغانستان</h3><div class="formgrid"><div class="field"><label>ولایت</label><select id="provinceSelect" class="province-select" onchange="loadProvinceReps(this.value)"><option value="">انتخاب ولایت</option>${PROVINCES.map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field" id="repField" style="display:none"><label>نمایندگی</label><select id="repSelect" class="province-select"></select></div><div class="field"><label>اسم گیرنده</label><input id="recipient"></div><div class="field"><label>اسم پدر گیرنده</label><input id="father"></div><div class="field"><label>مبلغ</label><div class="row"><select id="amountUnit" onchange="updateConversion()" style="flex:1"><option value="AFN">افغانی</option><option value="IRR">تومان</option></select><input id="amount" type="number" min="1" oninput="updateConversion()" style="flex:2"></div></div><div class="conversion" id="conversion">معادل: —</div><div class="field"><label>شماره تماس</label><input id="phone" inputmode="tel"></div><div class="field"><label>اسم فرستنده</label><input id="sender"></div><button class="primary" id="submitBtn" onclick="submitTransfer('افغانستان')">ثبت درخواست</button></div></div>`}
+  else{document.getElementById('transferFormArea').innerHTML=`<div class="panel"><h3>حواله ${esc(country)}</h3><div class="formgrid"><div class="field"><label>نام صاحب کارت</label><input id="holder"></div><div class="field"><label>نام بانک</label><input id="bank"></div><div class="field"><label>شماره کارت</label><input id="card" inputmode="numeric"></div><div class="field"><label>شماره شبا</label><input id="shaba"></div><div class="field"><label>مبلغ</label><div class="row"><select id="amountUnit" onchange="updateConversion()" style="flex:1"><option value="AFN">افغانی</option><option value="IRR">تومان</option></select><input id="amount" type="number" min="1" oninput="updateConversion()" style="flex:2"></div></div><div class="conversion" id="conversion">معادل: —</div><button class="primary" id="submitBtn" onclick="submitTransfer('${esc(country)}')">ثبت</button></div></div>`}
+}
+function updateConversion(){let el=document.getElementById('amount'),out=document.getElementById('conversion');if(!el||!out)return;let n=Number(el.value||0),unit=document.getElementById('amountUnit')?.value||'AFN',a=unit==='IRR'?afnFromToman(n):n;out.innerHTML=`معادل افغانی: ${faNum(a)} AFN<br>معادل تومان: ${faNum(toman(a))} تومان`}
+function loadProvinceReps(prov){let arr=representatives[prov]||[],field=document.getElementById('repField'),sel=document.getElementById('repSelect');field.style.display=prov?'block':'none';sel.innerHTML='<option value="">انتخاب نمایندگی</option>'+arr.map(x=>`<option>${esc(x.address)}</option>`).join('');if(prov&&!arr.length)sel.innerHTML='<option value="">ثبت نشده</option>'}
+const submitTransfer=lock(async function(country){
+  const u=currentUserObj;if(!u){toast('ابتدا با کاربر وارد شوید','warn');return}
+  let btn=document.getElementById('submitBtn');if(btn)btn.disabled=true;
+  try{
+    let entered=Number(document.getElementById('amount').value)||0,unit=document.getElementById('amountUnit').value||'AFN',amount=unit==='IRR'?afnFromToman(entered):entered;
+    if(amount<=0){toast('مبلغ','warn');return}
+    if((u.balance||0)<amount){toast('موجودی کافی نیست','err');return}
+    let payload={country,amount_afn:amount,amount_toman:toman(amount),entered_amount:entered,unit};
+    if(country==='افغانستان'){let province=document.getElementById('provinceSelect').value,rep=document.getElementById('repSelect').value,recipient=document.getElementById('recipient').value.trim(),father=document.getElementById('father').value.trim(),phone=document.getElementById('phone').value.trim(),sender=document.getElementById('sender').value.trim();if(!province||!rep||!recipient||!father||!phone||!sender){toast('فیلدها','warn');return}Object.assign(payload,{province,representative:rep,recipient,father,phone,sender})}
+    else{let holder=document.getElementById('holder').value.trim(),bank=document.getElementById('bank').value.trim(),card=document.getElementById('card').value.trim(),shaba=document.getElementById('shaba').value.trim();if(!holder||!bank||!card||!shaba){toast('فیلدها','warn');return}Object.assign(payload,{holder,bank,card,shaba})}
+    let tx=genTx();
+    await dbUpdate('users',{balance:Number(u.balance)-amount},'id',u.id);
+    const {data:o,error}=await sb.from('orders').insert([{user_id:u.id,user_name:u.name,user_card:u.card||'',product:'حواله '+country,kind:'transfer',amount,account:payload.phone||payload.card||'',status:'در انتظار بررسی',tx_number:tx,payload}]).select().single();
+    if(error){await dbUpdate('users',{balance:Number(u.balance)},'id',u.id);toast('خطا: '+error.message,'err');return}
+    toast('حواله با موفقیت ثبت شد ✅','ok');
+    await dbLoadCore();render();showReceipt({...o,userId:u.id,date:new Date(o.created_at).toLocaleString('fa-IR')});
+  }finally{if(btn)btn.disabled=false}
+});
+
+function buildReceiptRows(o){
+  let u=users.find(x=>x.id===o.userId),p=o.payload||{},rows=[];
+  rows.push(['نام کاربر',u?.name||o.user_name||'-']);
+  if(u?.email)rows.push(['ایمیل',u.email]);
+  if(o.user_card||u?.card)rows.push(['کارت کاربر',o.user_card||u?.card]);
+  rows.push(['نوع درخواست',o.product]);
+  rows.push(['مبلغ',faNum(o.amount)+' AFN']);
+  rows.push(['شماره تراکنش',o.tx_number||o.id]);
+  if(o.account)rows.push(['شماره / حساب',o.account]);
+  if(p.phone&&p.phone!==o.account)rows.push(['شماره تماس',p.phone]);
+  if(p.network)rows.push(['شبکه',p.network]);
+  if(p.holder)rows.push(['صاحب حساب',p.holder]);
+  if(p.province)rows.push(['ولایت',p.province]);
+  if(p.representative)rows.push(['نمایندگی',p.representative]);
+  if(p.recipient)rows.push(['گیرنده',p.recipient]);
+  if(p.father)rows.push(['نام پدر',p.father]);
+  if(p.sender)rows.push(['فرستنده',p.sender]);
+  if(p.card)rows.push(['شماره کارت',p.card]);
+  if(p.shaba)rows.push(['شبا',p.shaba]);
+  if(p.bank)rows.push(['بانک',p.bank]);
+  if(o.date)rows.push(['تاریخ',o.date]);
+  return rows;
+}
+function orderReceiptMarkup(o,heading='رسید سفارش'){
+  const st=o.status||'در انتظار بررسی';
+  const stClass=st==='تأیید شد'?'ok':st==='رد شد'?'bad':'wait';
+  const rows=buildReceiptRows(o);
+  return `<div class="paper order-paper">
+    <div class="p-title">OMID NET · ${esc(heading)}</div>
+    <div style="text-align:center;color:#718b89;font-size:11px;margin-bottom:12px">رسید رسمی درخواست و خدمات</div>
+    ${rows.map(([k,v])=>`<div class="p-row"><span class="k">${esc(k)}</span><b class="v">${esc(v??'-')}</b></div>`).join('')}
+    <div style="text-align:center;margin-top:12px"><span class="p-badge ${stClass}">${st==='تأیید شد'?'✓ تأیید شده':st==='رد شد'?'✕ رد شده':'⏳ در انتظار بررسی'}</span></div>
+    <div style="text-align:center;border-top:1px dashed #d9cfb0;margin-top:14px;padding-top:9px;color:#8a9a95;font-size:10px">با تشکر از اعتماد شما · OMID NET</div>
+  </div>`;
+}
+function showReceipt(o){
+  if(!o)return;
+  const id=String(o.id),root=document.getElementById('modalRoot');
+  root.innerHTML=`<div class="receipt-modalback" onclick="if(event.target===this)this.remove()"><div class="receipt-modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()"><div class="modalhead"><h3>رسید کامل سفارش</h3><button class="close" type="button" aria-label="بستن" onclick="document.getElementById('modalRoot').innerHTML=''">×</button></div>${orderReceiptMarkup(o)}<div class="receipt-actions"><button type="button" class="primary" onclick="shareReceipt('${safeActionId(id)}')">واتساپ / اشتراک‌گذاری</button><button type="button" class="secondary" onclick="saveReceiptImage('${safeActionId(id)}')">ذخیره تصویر رسید</button></div></div></div>`;
+}
+function receiptShareText(o){return ['OMID NET · رسید سفارش',...buildReceiptRows(o).map(([k,v])=>k+': '+String(v??'-')),'وضعیت: '+(o.status||'در انتظار بررسی')].join('\n')}
+function receiptCanvas(title,rows,status){
+  const c=document.createElement('canvas');c.width=1000;c.height=Math.max(480,210+rows.length*58+100);
+  const x=c.getContext('2d');if(!x)throw new Error('مرورگر ساخت تصویر را پشتیبانی نمی‌کند');
+  const g=x.createLinearGradient(0,0,1000,c.height);g.addColorStop(0,'#075c70');g.addColorStop(.58,'#0b9b9a');g.addColorStop(1,'#3bd2b7');
+  x.fillStyle=g;x.fillRect(0,0,c.width,c.height);x.fillStyle='#ffffff';x.textAlign='center';x.font='bold 42px Tahoma';x.fillText('OMID NET',500,68);x.font='26px Tahoma';x.fillText(title,500,116);
+  let y=185;x.font='24px Tahoma';rows.forEach(([k,v])=>{x.textAlign='right';x.fillStyle='#d8fffa';x.fillText(String(k),940,y);x.textAlign='left';x.fillStyle='#ffffff';let val=String(v??'-');x.fillText(val.length>52?val.slice(0,49)+'…':val,55,y);y+=58});
+  x.textAlign='center';x.font='bold 26px Tahoma';x.fillStyle='#fff';x.fillText('وضعیت: '+(status||'-'),500,y+35);return c;
+}
+function canvasBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('ساخت تصویر ناموفق بود')),'image/png'))}
+function makeReceiptFileSync(o,title='رسید سفارش',rows=buildReceiptRows(o),status=o.status){
+  const canvas=receiptCanvas(title,rows,status),dataUrl=canvas.toDataURL('image/png'),base64=dataUrl.split(',')[1]||'',raw=atob(base64),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  const name='omidnet-receipt-'+(o.tx_number||o.id)+'.png',blob=new Blob([bytes],{type:'image/png'});
+  return {file:typeof File!=='undefined'?new File([blob],name,{type:'image/png'}):Object.assign(blob,{name}),blob,dataUrl,name};
+}
+function receiptShareText(o){return ['OMID NET · رسید سفارش',...buildReceiptRows(o).map(([k,v])=>k+': '+String(v??'-')),'وضعیت: '+(o.status||'در انتظار بررسی')].join('\n')}
+function shareReceipt(id){
+  const o=orders.find(x=>String(x.id)===String(id));if(!o){toast('سفارش پیدا نشد','err');return}
+  const text=receiptShareText(o);
+  try{const made=makeReceiptFileSync(o);
+    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[made.file]})){const pending=navigator.share({files:[made.file],title:'رسید OMID NET',text});if(pending&&pending.catch)pending.catch(e=>{if(e?.name!=='AbortError')toast('اشتراک‌گذاری تصویر انجام نشد','err')});return}
+    const wa='https://wa.me/?text='+encodeURIComponent(text),w=window.open(wa,'_blank');if(!w)window.location.href=wa;toast('واتساپ باز می‌شود؛ متن رسید آماده ارسال است','ok');
+  }catch(e){console.error(e);toast('ساخت تصویر رسید ناموفق بود','err')}
+}
+function saveReceiptImage(id){
+  const o=orders.find(x=>String(x.id)===String(id));if(!o){toast('سفارش پیدا نشد','err');return}
+  try{const made=makeReceiptFileSync(o);downloadReceiptBlob(made.blob,made.name)}
+  catch(e){console.error(e);toast('ساخت یا ذخیره تصویر رسید ناموفق بود','err')}
+}
+/* ذخیره‌سازی از اشتراک‌گذاری جداست؛ این دکمه دیگر navigator.share را باز نمی‌کند. */
+function downloadReceiptData(dataUrl,name){
+  try{
+    const a=document.createElement('a');a.href=dataUrl;a.download=name||'omidnet-receipt.png';a.setAttribute('download',name||'omidnet-receipt.png');a.rel='noopener';a.style.display='none';
+    document.body.appendChild(a);a.click();a.remove();
+    toast('دانلود تصویر آغاز شد؛ فایل در پوشه دانلودهای گوشی ذخیره می‌شود.','ok');
+  }catch(e){console.error(e);toast('ذخیره تصویر در این WebView پشتیبانی نمی‌شود؛ برنامه اندرویدی به DownloadListener نیاز دارد.','err')}
+}
+function downloadReceiptBlob(blob,name){const reader=new FileReader();reader.onload=()=>downloadReceiptData(String(reader.result||''),name);reader.onerror=()=>toast('خواندن تصویر برای ذخیره ناموفق بود','err');reader.readAsDataURL(blob)}
+let myOrderFilter='all';
+function showMyOrders(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('detailTitle').textContent='تاریخچه سفارشات';document.getElementById('detailIcon').innerHTML=iconFor('orders','🛍');document.getElementById('detailSub').textContent='سفارش‌ها بر اساس وضعیت جدا شده‌اند';renderMyOrders()}
+function renderMyOrders(){
+  const all=orders.filter(o=>o.userId===settings.currentUserId&&o.kind!=='transfer');
+  const counts={'در انتظار بررسی':all.filter(o=>o.status==='در انتظار بررسی').length,'تأیید شد':all.filter(o=>o.status==='تأیید شد').length,'رد شد':all.filter(o=>o.status==='رد شد').length};
+  const chosen=myOrderFilter==='all'?all:all.filter(o=>o.status===myOrderFilter);
+  const tabs=[['all','همه',all.length],['در انتظار بررسی','در انتظار',counts['در انتظار بررسی']],['تأیید شد','تأیید شده',counts['تأیید شد']],['رد شد','رد شده',counts['رد شد']]];
+  document.getElementById('detailBody').innerHTML=`<div class="status-filters">${tabs.map(([v,l,n])=>`<button class="status-filter ${myOrderFilter===v?'active':''} ${v==='تأیید شد'?'sf-ok':v==='رد شد'?'sf-bad':v==='در انتظار بررسی'?'sf-wait':''}" onclick="setMyOrderFilter('${v}')">${l} <b>${n}</b></button>`).join('')}</div>${chosen.length?chosen.slice().reverse().map(o=>`<div class="tx-card ${o.status==='تأیید شد'?'order-ok':o.status==='رد شد'?'order-bad':'order-wait'}" role="button" tabindex="0" onclick="showReceipt(orders.find(x=>String(x.id)==='${safeActionId(o.id)}'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showReceipt(orders.find(x=>String(x.id)==='${safeActionId(o.id)}'))}"><div class="tx-title">${esc(o.product)}</div><div class="tx-sub">${esc(o.date)} · تراکنش: ${esc(o.tx_number||o.id)}</div><div class="row" style="justify-content:space-between;margin-top:7px"><b>${faNum(o.amount)} AFN</b>${statusBadge(o.status)}</div><div style="text-align:center;margin-top:10px;color:var(--teal);font-weight:800">مشاهده رسید کامل ←</div></div>`).join(''):'<div class="panel muted">در این بخش سفارشی وجود ندارد.</div>'}`;
+}
+function setMyOrderFilter(v){myOrderFilter=v;renderMyOrders()}
+function showMyTransfers(){document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('detailTitle').textContent='تاریخچه حواله‌ها';document.getElementById('detailIcon').innerHTML=iconFor('transfer','↔');document.getElementById('detailSub').textContent='';let my=orders.filter(o=>o.userId===settings.currentUserId&&o.kind==='transfer');document.getElementById('detailBody').innerHTML=my.length?my.slice().reverse().map(o=>`<div class="listitem" onclick="showReceipt(orders.find(x=>String(x.id)==='${safeActionId(o.id)}'))"><div><b>${esc(o.product)}</b><small>${esc(o.date)} · ${statusBadge(o.status)} · تراکنش: ${o.tx_number||o.id}</small></div><b>${faNum(o.amount)} AFN</b></div>`).join(''):'حواله‌ای ندارید.'}
+
+/* ================= DEPOSIT RECEIPT ================= */
+function showMyDeposits(){
+  document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');
+  document.getElementById('detailTitle').textContent='تاریخچه فیش‌ها';document.getElementById('detailIcon').innerHTML=iconFor('deposits','🧾');document.getElementById('detailSub').textContent='';
+  let my=deposits.filter(d=>d.userId===settings.currentUserId);
+  document.getElementById('detailBody').innerHTML=my.length?my.slice().reverse().map(d=>`
+    <div class="tx-card" onclick="showDepositReceipt('${safeActionId(d.id)}')">
+      <div class="tx-top"><div>
+        <div class="tx-title">${faNum(d.toman)} تومان</div>
+        <div class="tx-sub">${esc(d.ref)}</div>
+        <div class="tx-sub">${esc(d.date)}</div>
+        <div style="margin-top:4px">${statusBadge(d.status)}</div>
+      </div></div>
+    </div>`).join(''):'فیشی ندارید.';
+}
+function showDepositReceipt(id){
+  let d=deposits.find(x=>String(x.id)===String(id));if(!d)return;
+  let st=d.status||'در انتظار بررسی',stClass=st==='تأیید شد'?'ok':st==='رد شد'?'bad':'wait';
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="this.remove()"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><h3>رسید فیش بانکی</h3><button class="close" onclick="document.getElementById('modalRoot').innerHTML=''">×</button></div><div class="receipt3d"><div class="card3d"><div class="r-head"><div class="r-logo">O</div><div class="r-title">OMID NET</div><div class="r-sub">رسید فیش بانکی</div></div><div class="r-row"><span>نام کاربر</span><b>${esc(d.user_name||'-')}</b></div><div class="r-row"><span>شماره کارت کاربر</span><b>${esc(d.user_card||'-')}</b></div><div class="r-row"><span>مبلغ (تومان)</span><b>${faNum(d.toman)}</b></div><div class="r-row"><span>مبلغ (افغانی)</span><b>${faNum(d.afn)}</b></div><div class="r-row"><span>شماره پیگیری</span><b>${esc(d.ref||'-')}</b></div><div class="r-row"><span>تاریخ</span><b>${esc(d.date||'-')}</b></div>${d.image?`<div style="text-align:center;margin-top:12px"><img src="${d.image}" style="display:block;width:100%;max-height:360px;object-fit:contain;background:#edf6f5;border-radius:14px;box-shadow:0 12px 30px #0b555b22"></div>`:''}<div class="r-status ${stClass}">${st==='تأیید شد'?'✓ تأیید شده':st==='رد شد'?'✕ رد شده':'⏳ در انتظار بررسی'}</div></div></div><div class="action-grid"><button class="primary" onclick="shareDeposit(${d.id})">اشتراک‌گذاری</button><button class="secondary" onclick="saveDepositImage(${d.id})">ذخیره در گالری</button></div></div></div>`;
+}
+function shareDeposit(id){
+  const d=deposits.find(x=>String(x.id)===String(id));if(!d){toast('فیش پیدا نشد','err');return}
+  try{const rows=[['نام کاربر',d.user_name||'-'],['شماره کارت',d.user_card||'-'],['مبلغ (تومان)',faNum(d.toman)],['مبلغ (افغانی)',faNum(d.afn)],['شماره پیگیری',d.ref||'-'],['تاریخ',d.date||'-']],made=makeReceiptFileSync({id:d.id,tx_number:d.ref||d.id},'رسید فیش بانکی',rows,d.status);
+    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[made.file]})){const pending=navigator.share({files:[made.file],title:'رسید فیش OMID NET'});if(pending&&pending.catch)pending.catch(e=>{if(e?.name!=='AbortError')toast('اشتراک‌گذاری انجام نشد','err')});return}
+    const text=`${d.user_name||'-'} | ${d.toman} تومان / ${d.afn} افغانی | ${d.ref||'-'} | ${d.status||'-'}`,url='https://wa.me/?text='+encodeURIComponent(text),w=window.open(url,'_blank');if(!w)window.location.href=url;
+  }catch(e){console.error(e);toast('ساخت تصویر فیش ناموفق بود','err')}
+}
+function saveDepositImage(id){
+  const d=deposits.find(x=>String(x.id)===String(id));if(!d){toast('فیش پیدا نشد','err');return}
+  try{const rows=[['نام کاربر',d.user_name||'-'],['شماره کارت',d.user_card||'-'],['مبلغ (تومان)',faNum(d.toman)],['مبلغ (افغانی)',faNum(d.afn)],['شماره پیگیری',d.ref||'-'],['تاریخ',d.date||'-']],made=makeReceiptFileSync({id:d.id,tx_number:d.ref||d.id},'رسید فیش بانکی',rows,d.status);downloadReceiptBlob(made.blob,made.name)}
+  catch(e){console.error(e);toast('ساخت تصویر فیش ناموفق بود','err')}
+}
+
+/* ================= ADMIN ================= */
+let currentAdminTab='products';
+function renderAdminNav(){document.getElementById('adminTabs').innerHTML=`<button onclick="adminTab('products',this)" class="${currentAdminTab==='products'?'active':''}">محصولات</button><button onclick="adminTab('orders',this)" class="${currentAdminTab==='orders'?'active':''}">تراکنش‌ها</button><button onclick="adminTab('wallet',this)" class="${currentAdminTab==='wallet'?'active':''}">فیش‌ها</button><button onclick="adminTab('users',this)" class="${currentAdminTab==='users'?'active':''}">کاربران</button><button onclick="adminTab('cards',this)" class="${currentAdminTab==='cards'?'active':''}">کارت‌ها</button><button onclick="adminTab('networks',this)" class="${currentAdminTab==='networks'?'active':''}">شبکه‌ها</button><button onclick="adminTab('support',this)" class="${currentAdminTab==='support'?'active':''}">پشتیبانی</button><button onclick="adminTab('locations',this)" class="${currentAdminTab==='locations'?'active':''}">نمایندگی</button><button onclick="adminTab('banners',this)" class="${currentAdminTab==='banners'?'active':''}">بنرها</button><button onclick="adminTab('icons',this)" class="${currentAdminTab==='icons'?'active':''}">آیکن‌ها</button><button onclick="adminTab('settings',this)" class="${currentAdminTab==='settings'?'active':''}">تنظیمات</button><button onclick="adminTab('admins',this)" class="${currentAdminTab==='admins'?'active':''}">مدیران</button>`}
+function adminTab(tab,btn){currentAdminTab=tab;document.querySelectorAll('#adminTabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderAdmin(tab)}
+function renderAdmin(tab){
+  let c=document.getElementById('adminContent');
+  if(tab==='products'){c.innerHTML=`<div class="panel"><h3>محصول جدید</h3><div class="formgrid"><div class="field"><label>نام</label><input id="newName"></div><div class="field"><label>نوع</label><select id="newProductMode"><option value="manual">بدون بسته آماده</option><option value="packages">با بسته آماده</option><option value="network">شبکه‌ای</option></select></div><div class="field"><label>آیکن</label><input id="newIcon" type="file" accept="image/*"></div><button class="primary" onclick="addProduct()">ثبت</button></div></div><div class="panel"><h3>محصولات (${products.length})</h3>${products.map(p=>`<div class="listitem"><div style="display:flex;align-items:center;gap:10px">${imageMarkup(p,true)}<div><b>${esc(p.name)}</b><small>${p.packages.length} بسته · ${p.packageMode}</small></div></div><div class="row"><button class="secondary" onclick="manageProduct('${esc(p.id)}')">ویرایش</button><button class="danger" onclick="toggleProduct('${esc(p.id)}')">${p.active?'خاموش':'فعال'}</button></div></div>`).join('')}</div>`;return}
+  if(tab==='orders'){
+    c.innerHTML=`<div class="panel"><h3>جستجو</h3><div class="row"><input id="txSearch" placeholder="تراکنش یا کارت" style="flex:2;padding:12px;border:1px solid #dce9e9;border-radius:12px"><button class="primary" onclick="searchTx()">جستجو</button></div><div id="txSearchResult" style="margin-top:12px"></div></div><div class="panel"><h3>تراکنش‌ها (${orders.length})</h3>${orders.length?orders.slice().reverse().map(o=>`
+      <div class="tx-card" onclick="viewOrderPaper('${safeActionId(o.id)}')">
+        <div class="tx-top">
+          <div>
+            <div class="tx-title">${esc(o.product)}</div>
+            <div class="tx-sub">${esc(o.user_name||'-')} · کارت: ${esc(o.user_card||'-')}</div>
+            <div class="tx-sub">${esc(o.date)}</div>
+            <div style="margin-top:4px">${statusBadge(o.status)}</div>
+            <div class="tx-sub">تراکنش: ${o.tx_number||o.id}</div>
+          </div>
+          <div style="text-align:left"><b>${faNum(o.amount)} AFN</b></div>
+        </div>
+        <div class="tx-actions" onclick="event.stopPropagation()">
+          <button class="secondary" onclick="viewOrderPaper('${safeActionId(o.id)}')">رسید</button>
+          ${o.status==='در انتظار بررسی'?`<button class="primary" onclick="setOrderStatus('${safeActionId(o.id)}','تأیید شد')">تأیید</button><button class="danger" onclick="setOrderStatus('${safeActionId(o.id)}','رد شد')">رد</button>`:''}
+          <button class="danger" onclick="askDeleteOrder('${safeActionId(o.id)}')">حذف</button>
+        </div>
+      </div>`).join(''):'تراکنشی نیست.'}</div>`;return;
+  }
+  if(tab==='wallet'){
+    c.innerHTML=`<div class="panel"><h3>فیش‌ها (${deposits.length})</h3>${deposits.length?deposits.slice().reverse().map(d=>`
+      <div class="tx-card" onclick="viewDepositPaper('${safeActionId(d.id)}')">
+        <div class="tx-top"><div>
+          <div class="tx-title">${faNum(d.toman)} تومان</div>
+          <div class="tx-sub">${esc(d.user_name||'-')} · کارت: ${esc(d.user_card||'-')}</div>
+          <div class="tx-sub">${esc(d.ref)} · ${esc(d.date)}</div>
+          <div style="margin-top:4px">${statusBadge(d.status)}</div>
+        </div></div>
+        <div class="tx-actions" onclick="event.stopPropagation()">
+          <button class="secondary" onclick="viewDepositPaper('${safeActionId(d.id)}')">رسید</button>
+          ${d.status==='در انتظار بررسی'?`<button class="primary" onclick="approveDeposit(${d.id})">تأیید</button><button class="danger" onclick="rejectDeposit(${d.id})">رد</button>`:''}
+          <button class="danger" onclick="askDeleteDeposit(${d.id})">حذف</button>
+        </div>
+      </div>`).join(''):'فیشی نیست.'}</div>`;return;
+  }
+  if(tab==='users'){c.innerHTML=`<div class="panel"><h3>جستجو</h3><div class="row"><input id="userSearch" placeholder="نام/ایمیل/کارت" oninput="scheduleUserSearch()" style="flex:2;padding:12px;border:1px solid #dce9e9;border-radius:12px"><button class="primary" onclick="searchUser()">جستجو</button></div><div id="userSearchResult" style="margin-top:12px"></div></div><div class="panel"><h3>لیست کاربران (${users.length})</h3>${users.length?users.slice().reverse().map(u=>`<div class="card-row user-card-click" onclick="openUserActions(${u.id})"><div style="display:flex;align-items:center;gap:10px">${u.photo?`<img src="${u.photo}" style="width:42px;height:42px;border-radius:50%;object-fit:cover">`:'<div style="width:42px;height:42px;border-radius:50%;background:#e3f5f1;display:grid;place-items:center">👤</div>'}<div><b>${esc(u.name)}</b><small>${esc(u.email||'-')}</small><small>کارت: ${esc(u.card||'-')}</small><small style="color:var(--teal)">${faNum(u.balance)} AFN · ${faNum(toman(u.balance))} تومان</small></div></div><div style="color:var(--teal)">›</div></div>`).join(''):'کاربری نیست.'}</div>`;return}
+  if(tab==='cards'){c.innerHTML=`<div class="panel"><h3>کارت‌های بانکی</h3><div class="formgrid"><div class="field"><label>شماره کارت</label><input id="bankNumber" inputmode="numeric"></div><div class="field"><label>شماره شبا</label><input id="bankShaba"></div><div class="field"><label>نام صاحب حساب</label><input id="bankHolder"></div><div class="field"><label>نام بانک</label><input id="bankName"></div><button class="primary" onclick="addBankCard()">ثبت</button></div>${bankCards.length?bankCards.map(x=>`<div class="card-row"><div><b>${esc(x.bank)}</b><small>${esc(x.number)}</small><small>${esc(x.holder)} · ${esc(x.shaba||'')}</small></div><button class="danger" onclick="removeBankCard(${x.id})">حذف</button></div>`).join(''):'<p class="muted">کارتی ثبت نشده.</p>'}</div>`;return}
+  if(tab==='networks'){c.innerHTML=`<div class="panel"><h3>شبکه‌های اینترنت</h3><div class="formgrid"><div class="field"><label>کشور</label><select id="netCountry"><option value="af">افغانستان</option><option value="ir">ایران</option></select></div><div class="field"><label>نام شبکه</label><input id="netName"></div><div class="field"><label>آیکن</label><input id="netIcon" type="file" accept="image/*"></div><button class="primary" onclick="addNetwork()">افزودن</button></div><h3 style="margin-top:16px">شبکه‌ها (${networks.length})</h3>${networks.map(n=>`<div class="card-row"><div style="display:flex;align-items:center;gap:10px">${n.icon?`<img src="${n.icon}" style="width:38px;height:38px;border-radius:50%;object-fit:cover">`:`<div style="width:38px;height:38px;border-radius:50%;background:#e3f5f1;display:grid;place-items:center">${esc(n.name.slice(0,1))}</div>`}<div><b>${esc(n.name)}</b><small>${n.country==='af'?'افغانستان':'ایران'}</small></div></div><button class="danger" onclick="askDeleteNetwork('${esc(n.id)}')">حذف</button></div>`).join('')}</div>`;return}
+  if(tab==='support'){c.innerHTML=`<div class="panel"><h3>پشتیبانی</h3><div class="formgrid"><div class="field"><label>نام</label><input id="supName"></div><div class="field"><label>شماره</label><input id="supPhone"></div><div class="field"><label>تلگرام</label><input id="supTg"></div><div class="field"><label>روش</label><select id="supMethod"><option value="whatsapp">واتساپ</option><option value="telegram">تلگرام</option></select></div><button class="primary" onclick="addSupport()">افزودن</button></div>${supportList.map(s=>`<div class="card-row"><div><b>${esc(s.name)}</b><small>${esc(s.phone||'')} · ${esc(s.telegram||'')} · ${esc(s.method||'')}</small></div><button class="danger" onclick="removeSupport(${s.id})">حذف</button></div>`).join('')}</div>`;return}
+  if(tab==='locations'){c.innerHTML=`<div class="panel"><h3>نمایندگی‌های هر ولایت</h3>${PROVINCES.map(prov=>{const arr=representatives[prov]||[];return `<details style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0"><summary style="cursor:pointer;font-weight:bold">${prov} <span style="color:var(--muted);font-size:11px">(${arr.length})</span></summary><div style="margin-top:8px">${arr.map(r=>`<div class="card-row"><div>${esc(r.address)}</div><button class="danger" onclick="removeRepresentative(${r.id})">حذف</button></div>`).join('')}<div class="row" style="margin-top:6px"><input id="rep-${prov}" placeholder="آدرس جدید" style="flex:2;padding:10px;border:1px solid #dce9e9;border-radius:10px"><button class="primary" onclick="addRepInline('${esc(prov)}')">افزودن</button></div></div></details>`}).join('')}</div>`;return}
+  if(tab==='banners'){c.innerHTML=`<div class="panel"><h3>بنرها (${banners.length})</h3><div class="formgrid"><div class="field"><label>عنوان</label><input id="bannerTitle"></div><div class="field"><label>عکس‌ها (چندتایی)</label><input id="bannerFiles" type="file" accept="image/*" multiple></div><button class="primary" onclick="addBanners()">آپلود همه</button></div>${banners.map(x=>`<div class="card-row"><div style="display:flex;align-items:center;gap:10px">${x.image?`<img src="${x.image}" style="width:70px;height:44px;object-fit:cover;border-radius:8px">`:''}<b>${esc(x.title)}</b></div><button class="danger" onclick="askDeleteBanner('${esc(x.id)}')">حذف</button></div>`).join('')}</div>`;return}
+  if(tab==='icons'){
+    c.innerHTML=`<div class="panel"><h3>آیکن‌های کلیدها و منو</h3><p class="muted">برای هر کلید یک عکس آپلود کنید.</p>${UI_ICON_KEYS.map(([key,label])=>`<div class="card-row"><div style="display:flex;align-items:center;gap:10px">${uiIcons[key]?`<img src="${uiIcons[key]}" style="width:40px;height:40px;border-radius:10px;object-fit:cover">`:`<div style="width:40px;height:40px;border-radius:10px;background:#e3f5f1;display:grid;place-items:center">🖼</div>`}<div><b>${label}</b><small>${key}</small></div></div><div style="display:flex;gap:6px"><label class="secondary" style="padding:8px 12px;font-size:11px;cursor:pointer">آپلود<input type="file" accept="image/*" style="display:none" onchange="uploadUiIcon('${key}',this)"></label>${uiIcons[key]?`<button class="danger" onclick="removeUiIcon('${key}')">حذف</button>`:''}</div></div>`).join('')}</div>`;
+    return;
+  }
+  if(tab==='settings'){c.innerHTML=`<div class="panel"><h3>تنظیمات</h3><div class="formgrid"><div class="field"><label>نرخ تومان برای هر ۱ افغانی</label><input id="rateInput" type="number" min="1" value="${settings.tomanPerAfn||10000}"></div><div class="field"><label>رمز جدید مدیر (خالی = بدون تغییر)</label><input id="newAdminPass" type="password" placeholder="رمز جدید"></div><div class="field"><label>متن درباره</label><textarea id="aboutInput" rows="3">${esc(settings.aboutText||'')}</textarea></div><button class="primary" onclick="saveSettings()">ذخیره</button></div></div>`;return}
+  if(tab==='admins'){c.innerHTML=`<div class="panel"><h3>مدیران</h3><div class="formgrid"><div class="field"><label>نام</label><input id="adminName"></div><div class="field"><label>ایمیل</label><input id="adminNewEmail" type="email"></div><div class="field"><label>رمز</label><input id="adminNewPass" type="password"></div><div class="field"><label>شماره واتساپ</label><input id="adminNewPhone" placeholder="937XXXXXXXX"></div><div class="field"><label>تلگرام</label><input id="adminNewTg" placeholder="username"></div><button class="primary" onclick="addAdmin()">افزودن مدیر</button></div>${admins.map(a=>`<div class="card-row"><div><b>${esc(a.name)}</b><small>${esc(a.email)} · ${esc(a.phone||'')}</small></div>${admins.length>1?`<button class="danger" onclick="removeAdmin(${a.id})">حذف</button>`:''}</div>`).join('')}</div>`;return}
+}
+
+/* ---- ADMIN ACTIONS ---- */
+const addProduct=lock(async function(){let name=document.getElementById('newName').value.trim(),mode=document.getElementById('newProductMode').value,file=document.getElementById('newIcon').files[0];if(!name){toast('نام','warn');return}let icon='';if(file){icon=await compressImage(file,300,.8)}let ok=await dbInsert('products',{id:'custom-'+Date.now(),name,emoji:'✦',icon,active:true,package_mode:mode,packages:[]});if(ok){await dbLoadCore();render();renderAdmin('products');toast('اضافه شد','ok')}});
+function manageProduct(id){let p=products.find(x=>x.id===id);if(!p)return;document.getElementById('adminContent').innerHTML=`<div class="panel"><button class="secondary" onclick="renderAdmin('products')">← برگشت</button><h3>ویرایش ${esc(p.name)}</h3><div class="formgrid"><div class="field"><label>نام</label><input id="editName" value="${esc(p.name)}"></div><div class="field"><label>نوع</label><select id="editMode"><option value="packages" ${p.packageMode==='packages'?'selected':''}>بسته آماده</option><option value="manual" ${p.packageMode==='manual'?'selected':''}>آزاد</option><option value="network" ${p.packageMode==='network'?'selected':''}>شبکه‌ای</option></select></div><div class="field"><label>تعویض آیکن</label><input id="editIcon" type="file" accept="image/*"></div><button class="primary" onclick="saveProduct('${esc(id)}')">ذخیره</button></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>بسته‌ها</h3>${(p.packages||[]).map((x,i)=>`<div class="card-row"><div><b>${esc(x.name)}</b><small>${x.priceUnit==='IRR'?faNum(x.price)+' تومان':faNum(x.price)+' AFN'} · ${esc(x.network||'عمومی')}</small></div><button class="danger" onclick="deletePackage('${esc(id)}',${i})">حذف</button></div>`).join('')}<div class="formgrid"><div class="field"><label>نام بسته</label><input id="packName"></div><div class="field"><label>قیمت</label><input id="packPrice" type="number"></div><div class="field"><label>واحد قیمت</label><select id="packUnit"><option value="AFN">افغانی</option><option value="IRR">تومان</option></select></div><div class="field"><label>شبکه</label><select id="packNetwork"><option value="">عمومی</option>${networks.map(n=>`<option value="${esc(n.name)}">${esc(n.name)}</option>`).join('')}</select></div><button class="secondary" onclick="addPackage('${esc(id)}')">افزودن بسته</button></div></div>`}
+const saveProduct=lock(async function(id){let p=products.find(x=>x.id===id),name=document.getElementById('editName').value.trim()||p.name,mode=document.getElementById('editMode').value,f=document.getElementById('editIcon').files[0],icon=p.icon;if(f){icon=await compressImage(f,300,.8)}await dbUpdate('products',{name,icon,package_mode:mode,packages:p.packages},'id',id);await dbLoadCore();render();manageProduct(id);toast('ذخیره شد','ok')});
+const addPackage=lock(async function(id){let p=products.find(x=>x.id===id),name=document.getElementById('packName').value.trim(),price=Number(document.getElementById('packPrice').value)||0,network=document.getElementById('packNetwork').value,unit=document.getElementById('packUnit').value;if(!name||price<=0){toast('نام و قیمت','warn');return}await dbUpdate('products',{packages:[...(p.packages||[]),{name,price,priceUnit:unit,network}]},'id',id);await dbLoadCore();manageProduct(id);render();toast('اضافه شد','ok')});
+async function deletePackage(id,i){let p=products.find(x=>x.id===id),arr=[...p.packages];arr.splice(i,1);await dbUpdate('products',{packages:arr},'id',id);await dbLoadCore();manageProduct(id);render()}
+async function toggleProduct(id){let p=products.find(x=>x.id===id);await dbUpdate('products',{active:!p.active},'id',id);await dbLoadCore();render();renderAdmin('products')}
+function searchTx(){let q=document.getElementById('txSearch').value.trim();let res=orders.filter(o=>String(o.tx_number||o.id).includes(q)||(o.user_card||'').includes(q));document.getElementById('txSearchResult').innerHTML=res.length?res.map(o=>`<div class="card-row"><div><b>${esc(o.product)} · ${faNum(o.amount)} AFN</b><small>${esc(o.user_name||'-')} · ${statusBadge(o.status)} · تراکنش: ${o.tx_number||o.id}</small></div><button class="secondary" onclick="viewOrderPaper('${safeActionId(o.id)}')">رسید</button></div>`).join(''):'<p class="muted">پیدا نشد</p>'}
+function viewOrderPaper(id){
+  const o=orders.find(x=>String(x.id)===String(id));if(!o){toast('سفارش پیدا نشد','err');return}
+  const oid=String(o.id);
+  document.getElementById('modalRoot').innerHTML=`<div class="receipt-modalback" onclick="if(event.target===this)this.remove()"><div class="receipt-modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()"><div class="modalhead"><h3>رسید کامل سفارش کاربر</h3><button class="close" type="button" onclick="document.getElementById('modalRoot').innerHTML=''">×</button></div>${orderReceiptMarkup(o,'رسید سفارش')}<div class="receipt-actions"><button type="button" class="primary" onclick="shareReceipt('${safeActionId(oid)}')">واتساپ / اشتراک‌گذاری</button><button type="button" class="secondary" onclick="saveReceiptImage('${safeActionId(oid)}')">ذخیره تصویر رسید</button></div><div class="action-grid">${o.status==='در انتظار بررسی'?`<button type="button" class="primary" onclick="setOrderStatus('${safeActionId(oid)}','تأیید شد')">تأیید سفارش</button><button type="button" class="danger" onclick="setOrderStatus('${safeActionId(oid)}','رد شد')">رد سفارش</button>`:''}<button type="button" class="danger" onclick="askDeleteOrder('${safeActionId(oid)}')">حذف سفارش</button><button type="button" class="secondary" onclick="document.getElementById('modalRoot').innerHTML=''">بستن</button></div></div></div>`;
+}
+function viewDepositPaper(id){
+  let d=deposits.find(x=>String(x.id)===String(id));if(!d)return;
+  let st=d.status||'در انتظار بررسی',stClass=st==='تأیید شد'?'ok':st==='رد شد'?'bad':'wait';
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="this.remove()"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><h3>رسید فیش بانکی</h3><button class="close" onclick="document.getElementById('modalRoot').innerHTML=''">×</button></div><div class="receipt3d"><div class="card3d"><div class="r-head"><div class="r-logo">O</div><div class="r-title">OMID NET</div><div class="r-sub">رسید فیش بانکی</div></div><div class="r-row"><span>نام کاربر</span><b>${esc(d.user_name||'-')}</b></div><div class="r-row"><span>شماره کارت کاربر</span><b>${esc(d.user_card||'-')}</b></div><div class="r-row"><span>مبلغ (تومان)</span><b>${faNum(d.toman)}</b></div><div class="r-row"><span>مبلغ (افغانی)</span><b>${faNum(d.afn)}</b></div><div class="r-row"><span>شماره پیگیری</span><b>${esc(d.ref||'-')}</b></div><div class="r-row"><span>تاریخ</span><b>${esc(d.date||'-')}</b></div>${d.image?`<div style="text-align:center;margin-top:12px"><img src="${d.image}" style="max-width:100%;border-radius:14px;box-shadow:0 12px 30px #0b555b22"></div>`:''}<div class="r-status ${stClass}">${st==='تأیید شد'?'✓ تأیید شده':st==='رد شد'?'✕ رد شده':'⏳ در انتظار بررسی'}</div></div></div><div class="action-grid"><button class="primary" onclick="shareDeposit(${d.id})">اشتراک‌گذاری</button><button class="secondary" onclick="saveDepositImage(${d.id})">ذخیره در گالری</button></div><div class="action-grid">${d.status==='در انتظار بررسی'?`<button class="primary" onclick="approveDeposit(${d.id});document.getElementById('modalRoot').innerHTML=''">تأیید</button><button class="danger" onclick="rejectDeposit(${d.id});document.getElementById('modalRoot').innerHTML=''">رد</button>`:''}<button class="secondary" onclick="document.getElementById('modalRoot').innerHTML=''">بستن</button></div></div></div>`;
+}
+const setOrderStatus=lock(async function(id,status){
+  const o=orders.find(x=>String(x.id)===String(id));if(!o){toast('سفارش پیدا نشد','err');return}
+  const ok=await dbUpdate('orders',{status},'id',o.id);if(!ok)return;
+  if(status==='رد شد'&&o.status!=='رد شد'){
+    const u=users.find(x=>String(x.id)===String(o.userId));
+    if(u)await dbUpdate('users',{balance:Number(u.balance)+Number(o.amount||0)},'id',u.id);
+    toast('سفارش رد شد و مبلغ به کاربر برگشت','ok');
+  }else toast('وضعیت تغییر کرد','ok');
+  document.getElementById('modalRoot').innerHTML='';
+  await dbLoadCore();render();renderAdmin(currentAdminTab);
+});
+function askDeleteOrder(id){
+  const o=orders.find(x=>String(x.id)===String(id));if(!o){toast('سفارش پیدا نشد','err');return}
+  confirmAsk('حذف تراکنش','آیا از حذف این تراکنش مطمئن هستید؟ در صورت حذف سفارش در انتظار، مبلغ به کاربر برمی‌گردد.','حذف',async()=>{
+    if(o.status==='در انتظار بررسی'){const u=users.find(x=>String(x.id)===String(o.userId));if(u)await dbUpdate('users',{balance:Number(u.balance)+Number(o.amount||0)},'id',u.id)}
+    const ok=await dbDelete('orders','id',o.id);if(!ok)return;
+    await dbLoadCore();render();renderAdmin(currentAdminTab);toast('حذف شد','ok');
+  });
+}
+const approveDeposit=lock(async function(id){let d=deposits.find(x=>x.id===id);if(!d||d.status!=='در انتظار بررسی')return;await dbUpdate('deposits',{status:'تأیید شد'},'id',id);let u=users.find(x=>x.id===d.userId);if(u)await dbUpdate('users',{balance:Number(u.balance)+Number(d.afn||0)},'id',u.id);await dbLoadCore();render();renderAdmin(currentAdminTab);toast('اضافه شد','ok')});
+const rejectDeposit=lock(async function(id){await dbUpdate('deposits',{status:'رد شد'},'id',id);await dbLoadCore();renderAdmin(currentAdminTab)});
+function askDeleteDeposit(id){
+  confirmAsk('حذف فیش','آیا از حذف این فیش مطمئن هستید؟','حذف',async()=>{
+    await dbDelete('deposits','id',id);await dbLoadCore();renderAdmin(currentAdminTab);toast('حذف شد','ok');
+  });
+}
+const addBankCard=lock(async function(){
+  let number=document.getElementById('bankNumber').value.trim(),shaba=document.getElementById('bankShaba').value.trim(),holder=document.getElementById('bankHolder').value.trim(),bank=document.getElementById('bankName').value.trim();
+  if(!number||!holder||!bank){toast('فیلدها','warn');return}
+  let ok=await dbInsert('bank_cards',{bank,number,shaba,holder});
+  if(ok){await dbLoadCore();renderAdmin('cards');toast('ثبت شد','ok')}
+});
+const removeBankCard=lock(async function(id){await dbDelete('bank_cards','id',id);await dbLoadCore();renderAdmin('cards')});
+const addNetwork=lock(async function(){
+  let country=document.getElementById('netCountry').value,name=document.getElementById('netName').value.trim(),file=document.getElementById('netIcon').files[0];
+  if(!name){toast('نام','warn');return}
+  let icon='';if(file){icon=await compressImage(file,300,.8)}
+  await dbInsert('networks',{id:'net-'+Date.now(),country,name,icon,active:true});
+  await dbLoadCore();renderAdmin('networks');toast('اضافه شد','ok');
+});
+function askDeleteNetwork(id){
+  confirmAsk('حذف شبکه','آیا از حذف این شبکه مطمئن هستید؟','حذف',async()=>{
+    let ok=await dbDelete('networks','id',id);
+    if(ok){await dbLoadCore();renderAdmin('networks');toast('حذف شد','ok')}
+  });
+}
+const addSupport=lock(async function(){
+  let name=document.getElementById('supName').value.trim(),phone=document.getElementById('supPhone').value.trim(),telegram=document.getElementById('supTg').value.trim(),method=document.getElementById('supMethod').value;
+  if(!name||(!phone&&!telegram)){toast('نام و شماره','warn');return}
+  let ok=await dbInsert('support',{name,phone,telegram,method});
+  if(ok){await dbLoadCore();renderAdmin('support');toast('اضافه شد','ok')}
+});
+const removeSupport=lock(async function(id){await dbDelete('support','id',id);await dbLoadCore();renderAdmin('support')});
+const addRepInline=lock(async function(prov){let input=document.getElementById('rep-'+prov),address=(input?.value||'').trim();if(!address){toast('آدرس','warn');return}await dbInsert('representatives',{province:prov,address});await dbLoadCore();renderAdmin('locations');toast('اضافه شد','ok')});
+const removeRepresentative=lock(async function(id){await dbDelete('representatives','id',id);await dbLoadCore();renderAdmin('locations')});
+const addBanners=lock(async function(){
+  const title=document.getElementById('bannerTitle').value.trim()||'پیشنهاد ویژه';
+  const files=[...(document.getElementById('bannerFiles')?.files||[])];
+  if(!files.length){toast('عکس انتخاب کنید','warn');return}
+  showLoading('در حال ذخیره بنر...');let added=0,failed=0;
+  try{
+    for(const f of files){
+      if(!f.type.startsWith('image/')){failed++;continue}
+      try{
+        const image=await compressImage(f,1000,.82);
+        const {data,error}=await sb.from('banners').insert({title,image,active:true}).select('*').single();
+        if(error)throw error;
+        if(data){banners.push({...data,image:imgSrc(data.image)});added++}else failed++;
+      }catch(e){console.error('banner insert',e);failed++}
+    }
+    renderBanners();renderAdmin('banners');
+    toast(added+' بنر ذخیره شد'+(failed?'؛ '+failed+' مورد ناموفق':'') ,added?'ok':'err');
+    if(added){const inp=document.getElementById('bannerFiles');if(inp)inp.value=''}
+  }catch(e){console.error('addBanners',e);toast('آپلود بنر ناموفق: '+(e.message||'خطای اتصال'),'err')}
+  finally{hideLoading()}
+});
+function askDeleteBanner(id){
+  confirmAsk('حذف بنر','آیا از حذف این بنر مطمئن هستید؟','حذف',async()=>{
+    const old=banners.slice();banners=banners.filter(x=>String(x.id)!==String(id));
+    renderBanners();renderAdmin('banners');
+    try{
+      const {data,error}=await sb.from('banners').delete().eq('id',id).select('id');
+      if(error)throw error;
+      if(!data||!data.length){banners=old;renderBanners();renderAdmin('banners');toast('حذف در دیتابیس تأیید نشد؛ دسترسی حذف را بررسی کنید','err');return}
+      toast('بنر حذف شد','ok');
+    }catch(e){banners=old;renderBanners();renderAdmin('banners');console.error('delete banner',e);toast('حذف ناموفق: '+(e.message||'خطای دیتابیس'),'err')}
+  });
+}
+const uploadUiIcon=lock(async function(key,input){
+  const f=input?.files?.[0];if(!f)return;
+  if(!f.type.startsWith('image/')){toast('لطفاً عکس انتخاب کنید','warn');input.value='';return}
+  try{
+    const image=await compressImage(f,128,.62);
+    if(!image||!image.startsWith('data:image/'))throw new Error('پردازش عکس انجام نشد');
+    const {error}=await sb.from('ui_icons').upsert({id:key,image},{onConflict:'id'});
+    if(error)throw error;
+    uiIcons[key]=image;
+    renderBottomNav();
+    await dbLoadCore();
+    render();renderAdmin('icons');renderBottomNav();
+    toast('آیکن ذخیره شد','ok');
+  }catch(e){console.error('uploadUiIcon',e);toast('ذخیره آیکن ناموفق: '+(e.message||'خطای اتصال'),'err')}
+  finally{if(input)input.value=''}
+});
+const removeUiIcon=lock(async function(key){await dbDelete('ui_icons','id',key);await dbLoadCore();render();renderAdmin('icons');renderBottomNav();toast('حذف شد','ok')});
+const saveSettings=lock(async function(){
+  settings.tomanPerAfn=Number(document.getElementById('rateInput').value)||10000;
+  settings.aboutText=document.getElementById('aboutInput').value.trim()||settings.aboutText;
+  let np=document.getElementById('newAdminPass').value.trim();
+  await sb.from('settings').upsert([{key:'toman_per_afn',value:JSON.stringify(settings.tomanPerAfn)}]);
+  await sb.from('settings').upsert([{key:'about_text',value:JSON.stringify(settings.aboutText)}]);
+  if(np){
+    if(np.length<4){toast('رمز حداقل ۴ کاراکتر','warn');return}
+    await sb.from('settings').upsert([{key:'admin_password',value:JSON.stringify(np)}]);
+    let cur=admins.find(a=>a.id===settings.currentAdminId);
+    if(cur){await dbUpdate('admins',{pass:np},'id',cur.id)}
+    toast('رمز مدیر تغییر کرد ✅','ok');
+  }
+  await dbLoadCore();render();toast('ذخیره شد','ok');
+});
+const addAdmin=lock(async function(){let name=document.getElementById('adminName').value.trim(),email=document.getElementById('adminNewEmail').value.trim().toLowerCase(),pass=document.getElementById('adminNewPass').value,phone=document.getElementById('adminNewPhone').value.trim(),telegram=document.getElementById('adminNewTg').value.trim();if(!name||!email||pass.length<6){toast('نام، ایمیل و رمز ۶+','warn');return}let ok=await dbInsert('admins',{name,email,pass,phone,telegram});if(ok){await dbLoadCore();renderAdmin('admins');toast('مدیر اضافه شد','ok')}});
+const removeAdmin=lock(async function(id){if(admins.length<=1){toast('حداقل یک مدیر','warn');return}confirmAsk('حذف مدیر','آیا از حذف این مدیر مطمئن هستید؟','حذف',async()=>{await dbDelete('admins','id',id);await dbLoadCore();renderAdmin('admins');toast('حذف شد','ok')})});
+let _userSearchTimer=null;
+async function searchUser(){
+  const input=document.getElementById('userSearch'),out=document.getElementById('userSearchResult');if(!input||!out)return;
+  const q=input.value.trim();if(!q){out.innerHTML='<p class="muted">نام، ایمیل یا شماره کارت را وارد کنید.</p>';return}
+  out.innerHTML='<p class="muted">در حال جستجوی کاربران در دیتابیس…</p>';
+  try{
+    const safe=q.replace(/[%,()]/g,' ').trim();
+    const {data,error}=await sb.from('users').select('*').or(`name.ilike.%${safe}%,email.ilike.%${safe}%,card.ilike.%${safe}%`).limit(50);
+    if(error)throw error;
+    const res=data||[];
+    for(const found of res){const at=users.findIndex(x=>String(x.id)===String(found.id));if(at>=0)users[at]=found;else users.push(found)}
+    out.innerHTML=res.length?res.map(u=>`<div class="card-row user-card-click" onclick="openUserActions(${JSON.stringify(u.id)})"><div><b>${esc(u.name)}</b><small>${esc(u.email||'-')}</small><small>کارت: ${esc(u.card||'-')}</small><small style="color:var(--teal)">${faNum(u.balance)} AFN</small></div><div>›</div></div>`).join(''):'<p class="muted">کاربری پیدا نشد.</p>';
+  }catch(e){console.error('searchUser',e);out.innerHTML=`<p class="muted">جستجو ناموفق بود: ${esc(e.message||'خطای اتصال')}</p>`}
+}
+function scheduleUserSearch(){clearTimeout(_userSearchTimer);_userSearchTimer=setTimeout(searchUser,350)}
+function openUserActions(id){let u=users.find(x=>x.id===id);if(!u)return;editingUser=u;document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="this.remove()"><div class="modal" onclick="event.stopPropagation()"><div class="modalhead"><h3>${esc(u.name)}</h3><button class="close" onclick="document.getElementById('modalRoot').innerHTML=''">×</button></div><div class="panel" style="margin:0"><div class="listitem"><span>موجودی</span><b>${faNum(u.balance)} AFN</b></div><div class="listitem"><span>شماره کارت</span><b style="direction:ltr">${esc(u.card||'-')}</b></div><div class="formgrid" style="margin-top:12px"><div class="field"><label>واحد</label><select id="balUnit"><option value="AFN">افغانی</option><option value="IRR">تومان</option></select></div><div class="field"><label>مبلغ</label><input id="balAmount" type="number" min="1"></div><div class="action-grid"><button onclick="applyBalance('add')">افزایش</button><button onclick="applyBalance('sub')">کسر</button></div><button class="danger" onclick="askDeleteUser(${u.id})">حذف کاربر</button></div></div></div></div>`}
+const applyBalance=lock(async function(op){let u=editingUser;if(!u)return;let n=Number(document.getElementById('balAmount').value)||0,unit=document.getElementById('balUnit').value,afn=unit==='IRR'?afnFromToman(n):n;if(afn<=0){toast('مبلغ','warn');return}let newBal=op==='add'?Number(u.balance)+afn:Math.max(0,Number(u.balance)-afn);await dbUpdate('users',{balance:newBal},'id',u.id);await dbLoadCore();render();renderAdmin(currentAdminTab);document.getElementById('modalRoot').innerHTML='';toast(op==='add'?'افزایش یافت':'کسر شد','ok')});
+function askDeleteUser(id){
+  confirmAsk('حذف کاربر','آیا از حذف این کاربر مطمئن هستید؟','حذف',async()=>{
+    await dbDelete('users','id',id);await dbLoadCore();renderAdmin(currentAdminTab);document.getElementById('modalRoot').innerHTML='';toast('حذف شد','ok');
+  });
+}
+
+/* ================= INIT ================= */
+(async function init(){
+  let saved=localStorage.getItem('omid_uid'),savedAdmin=localStorage.getItem('omid_admin_uid');
+  if(saved){try{settings.currentUserId=JSON.parse(saved)}catch{}}
+  if(savedAdmin){try{settings.currentAdminId=JSON.parse(savedAdmin)}catch{}}
+  applyAppTheme();
+  const t=setTimeout(()=>showLoading('در حال بارگذاری...'),300);
+  try{await withTimeout(dbLoadCore(),22000);await withTimeout(ensureSystemCardNumbers(),12000)}catch(e){console.warn('startup load',e);toast('بارگذاری سرور کامل نشد؛ ورود را دوباره امتحان کنید','warn')}
+  clearTimeout(t);hideLoading();
+  applyAppTheme();
+  const savedUser=settings.currentUserId?users.find(u=>String(u.id)===String(settings.currentUserId)):null;
+  const savedAdm=settings.currentAdminId?admins.find(a=>String(a.id)===String(settings.currentAdminId)):null;
+  if(savedUser){settings.currentUserId=savedUser.id;enterApp();}
+  else if(savedAdm){settings.currentAdminId=savedAdm.id;adminLogged=true;document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');renderAdminNav();renderAdmin('products');}
+  else{if(users.length||admins.length){settings.currentUserId=null;settings.currentAdminId=null;localStorage.removeItem('omid_uid');localStorage.removeItem('omid_admin_uid')}document.getElementById('auth').classList.remove('hidden');document.getElementById('app').classList.add('hidden');}
+})();
+</script>
+</body>
+</html>
