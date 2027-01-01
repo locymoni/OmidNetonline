@@ -417,12 +417,12 @@ async function dbLoadCore(){
   if(u!==null)users=u;
   // Keep the last successfully loaded product list when a read times out.
   if(p!==null){
-    products=(p.length?p:DEFAULT_PRODUCTS).map(x=>({
+    products=p.map(x=>({
       id:x.id,name:x.name,emoji:x.emoji||'✦',icon:imgSrc(x.icon),
       active:x.active!==false,packageMode:x.package_mode||x.packageMode||'manual',
       packages:typeof x.packages==='string'?JSON.parse(x.packages||'[]'):(x.packages||[])
     }));
-  }else if(!products.length){products=DEFAULT_PRODUCTS.map(x=>({...x,icon:''}))}
+  }
   if(n!==null)networks=n.map(x=>({...x,icon:imgSrc(x.icon)}));
   if(bc!==null)bankCards=bc;
   if(s!==null)supportList=s;
@@ -530,6 +530,7 @@ function enterApp(){
   document.getElementById('detail').classList.add('hidden');
   document.getElementById('admin').classList.add('hidden');
   render();
+  refreshBannersForUser();
 }
 function logout(){settings.currentUserId=null;settings.currentAdminId=null;adminLogged=false;currentUserObj=null;localStorage.removeItem('omid_uid');localStorage.removeItem('omid_admin_uid');document.getElementById('app').classList.add('hidden');document.getElementById('bottomNav').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');document.getElementById('loginPass').value='';authTab('login');toast('خارج شدید','ok')}
 
@@ -554,7 +555,7 @@ function render(){
     document.getElementById('balance').innerHTML=`${faNum(afn)} AFN <span style="font-size:12px;opacity:.85">· ${faNum(toman(afn))} تومان</span>`;
   }
   let list=products.filter(p=>p.active);
-  if(!list.length)list=DEFAULT_PRODUCTS;
+  // Products are shown only when they are present in the database.
   document.getElementById('services').innerHTML=list.map(p=>`<button class="service" onclick="openProduct('${esc(p.id)}')">${imageMarkup(p)}<span>${esc(p.name)}</span></button>`).join('');
   renderRecent();renderBanners();renderBottomNav();
 }
@@ -569,11 +570,22 @@ function renderRecent(){
   document.getElementById('toggleOrdersBtn').textContent=showAllOrders?'دیدن کمتر':'دیدن بیشتر';
 }
 function toggleAllOrders(){showAllOrders=!showAllOrders;renderRecent()}
+async function refreshBannersForUser(){
+  try{
+    const rows=await safeSelect('banners');
+    if(rows!==null){
+      banners=rows.map(x=>({...x,image:imgSrc(x.image||x.image_url||x.image_path)}))
+        .filter(x=>x.active!==false);
+      renderBanners();
+    }
+  }catch(e){console.warn('refresh banners',e)}
+}
 function renderBanners(){
   const el=document.getElementById('bannerRail');if(!el)return;
-  const list=banners.filter(x=>x.image&&String(x.image).trim());
+  const list=banners.map(x=>({...x,image:imgSrc(x.image||x.image_url||x.image_path)}))
+    .filter(x=>x.image&&String(x.image).trim()&&x.active!==false);
   if(!list.length){el.innerHTML='';clearInterval(window._bt);return}
-  el.innerHTML=list.map(x=>`<div class="banner-tile" style="--banner-bg:url('${String(x.image).replace(/'/g,'%27')}')" onclick="showBannerFull('${esc(x.id)}')"><img src="${x.image}" alt="${esc(x.title||'بنر امید نت')}" loading="lazy" onerror="this.closest('.banner-tile').style.display='none'"><span>${esc(x.title||'OMID NET')}</span></div>`).join('');
+  el.innerHTML=list.map(x=>`<div class="banner-tile" onclick="showBannerFull('${esc(x.id)}')"><img src="${esc(x.image)}" alt="${esc(x.title||'بنر امید نت')}" loading="eager" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('banner-image-error')"><span>${esc(x.title||'OMID NET')}</span></div>`).join('');
   clearInterval(window._bt);
   if(el.children.length>1){let i=0;window._bt=setInterval(()=>{if(!el.children.length)return;i=(i+1)%el.children.length;el.scrollTo({left:el.children[i].offsetLeft-el.offsetLeft,behavior:'smooth'})},3500)}
 }
@@ -1138,6 +1150,113 @@ function askDeleteUser(id){
   if(savedUser){settings.currentUserId=savedUser.id;enterApp();}
   else if(savedAdm){settings.currentAdminId=savedAdm.id;adminLogged=true;document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');renderAdminNav();renderAdmin('products');}
   else{if(users.length||admins.length){settings.currentUserId=null;settings.currentAdminId=null;localStorage.removeItem('omid_uid');localStorage.removeItem('omid_admin_uid')}document.getElementById('auth').classList.remove('hidden');document.getElementById('app').classList.add('hidden');}
+})();
+</script>
+
+<script id="omid-banner-auto-refresh">
+(function(){
+  var timer=null;
+  function refresh(){
+    if(document.getElementById('app') && !document.getElementById('app').classList.contains('hidden') && typeof window.refreshBannersForUser==='function'){
+      window.refreshBannersForUser();
+    }
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
+  window.addEventListener('focus',refresh);
+  if(timer)clearInterval(timer);
+  timer=setInterval(refresh,60000);
+})();
+</script>
+<script id="omid-android-back-navigation">
+(function(){
+  'use strict';
+  var lastView = '';
+  var handlingPop = false;
+  function visible(id){
+    var el=document.getElementById(id);
+    return !!(el && !el.classList.contains('hidden'));
+  }
+  function viewKey(){
+    var modal=document.getElementById('modalRoot');
+    var drawer=document.getElementById('drawerBack');
+    var title=document.getElementById('detailTitle');
+    var adminTab=window.currentAdminTab || '';
+    return [
+      visible('auth')?'auth':'',
+      visible('app')?'app':'',
+      visible('home')?'home':'',
+      visible('detail')?'detail':'',
+      visible('admin')?'admin':'',
+      modal && modal.innerHTML.trim()?'modal':'',
+      drawer && !drawer.classList.contains('hidden')?'drawer':'',
+      title ? title.textContent.trim() : '',
+      adminTab
+    ].join('|');
+  }
+  function ensureBase(){
+    if(!history.state || !history.state.omidBack){
+      history.replaceState({omidBack:true,base:true},'',location.href);
+    }
+    lastView=viewKey();
+  }
+  function recordView(){
+    if(handlingPop) return;
+    var next=viewKey();
+    if(next!==lastView){
+      try{ history.pushState({omidBack:true,view:next},'',location.href); }
+      catch(e){}
+      lastView=next;
+    }
+  }
+  function closeTopLayer(){
+    var modal=document.getElementById('modalRoot');
+    if(modal && modal.innerHTML.trim()){
+      modal.innerHTML='';
+      return true;
+    }
+    var drawer=document.getElementById('drawerBack');
+    if(drawer && !drawer.classList.contains('hidden')){
+      drawer.classList.add('hidden');
+      return true;
+    }
+    return false;
+  }
+  window.addEventListener('popstate',function(){
+    handlingPop=true;
+    if(!closeTopLayer()){
+      if(visible('detail') || visible('admin')){
+        if(typeof window.goHome==='function') window.goHome();
+      }else if(visible('home')){
+        // At the home screen, let the next system Back action leave the app.
+      }
+    }
+    lastView=viewKey();
+    handlingPop=false;
+  });
+  // Record only real UI navigation, not every button press or form interaction.
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t || !t.closest) return;
+    var nav=t.closest('button,a,[role="button"]');
+    if(!nav) return;
+    var before=viewKey();
+    setTimeout(function(){
+      var after=viewKey();
+      if(after!==before) recordView();
+    },0);
+  },true);
+  // Keyboard fallback for devices/browsers that expose Back as Escape.
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' || e.key==='BrowserBack'){
+      if(closeTopLayer()){
+        e.preventDefault();
+        lastView=viewKey();
+      }
+    }
+  });
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',ensureBase,{once:true});
+  }else ensureBase();
 })();
 </script>
 </body>
